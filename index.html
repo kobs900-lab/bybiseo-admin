@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>분양비서 어드민 · 리뉴얼</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  /* ── Primitive: 원본 색. 화면에서는 직접 쓰지 않고 Semantic을 거친다 ── */
+  --gray-0:#FFFFFF;--gray-50:#F7F8FA;--gray-100:#F2F4F7;--gray-150:#EEF1F5;--gray-200:#E6E9EE;--gray-300:#D5D9E0;--gray-400:#B4BAC5;--gray-500:#8A91A0;--gray-600:#6B7280;--gray-700:#4A5160;--gray-800:#2B303B;--gray-900:#16181D;--gray-950:#111418;
+  --blue-50:#EAF1FF;--blue-100:#DCE7FD;--blue-300:#9DB8F7;--blue-500:#2B6FF3;--blue-600:#3B5BDB;--blue-700:#2541A0;
+  --red-50:#FDECEC;--red-500:#E5484D;--red-700:#C22B31;
+  --green-50:#E6F6EC;--green-500:#12A150;--green-700:#0B7A3B;
+  --orange-50:#FFF3DC;--orange-500:#F08C00;--orange-700:#A85D00;
+  --purple-50:#F0EAFF;--purple-500:#7C4DFF;--purple-700:#5B33D6;
+  --magenta-50:#FAE8FF;--magenta-500:#C026D3;--magenta-700:#9319A8;
+  --indigo-50:#EEF0FF;--indigo-500:#6366F1;--indigo-700:#4338CA;
+  --pink-50:#FCE7F3;--pink-500:#EC4899;--pink-700:#BE185D;
+  --teal-50:#E0F7F4;--teal-500:#14B8A6;--teal-700:#0F766E;
+  --cyan-50:#E0F7FA;--cyan-500:#06B6D4;--cyan-700:#0E7490;
+  --amber-50:#FFF0E5;--amber-500:#F97316;--amber-700:#C2410C;
+  --yellow-50:#FEF9C3;--yellow-500:#FACC15;--yellow-700:#A16207;
+  /* ── Semantic (라이트) ── */
+  --bg-page:var(--gray-100);--bg-surface:var(--gray-0);--bg-subtle:var(--gray-50);--overlay-dim:rgba(0,0,0,.4);--overlay-dim-soft:rgba(0,0,0,.3);--shadow-thumb:0 1px 3px rgba(0,0,0,.2);--brand-light:var(--blue-300);--bg-disabled:var(--gray-200);--bg-muted:var(--gray-150);--bg-strong:var(--gray-200);--bg-inverse:var(--gray-950);--shadow-pop:rgba(16,24,40,.14);--text-body:#374151;--text-sub:#4b5563;--text-meta:#6B7486;--icon-default:#5A6272;--text-muted-2:#8A94A6;--text-muted-3:#8A93A3;--dot-muted:#9AA3B2;--line-muted:#B9C1CE;--cal-yellow:rgb(236,178,46);--cal-cyan:rgb(14,165,233);--cal-purple:rgb(139,92,246);--cal-green:rgb(34,197,94);--overlay-scrim:rgba(17,20,24,.45);--line-hairline:rgba(0,0,0,.06);--ds-demo-space:#F7A35C;--ds-swatch-line:#333;--text-on-inverse:var(--gray-0);--danger-border:#F3C7C9;--highlight:#FFE98A;--day-sat:#0284c7;--shadow-ink:var(--gray-950);--cat-purple:var(--purple-500);--cat-purple-soft:var(--purple-50);--cat-purple-strong:var(--purple-700);--cat-magenta:var(--magenta-500);--cat-magenta-soft:var(--magenta-50);--cat-magenta-strong:var(--magenta-700);--cat-indigo:var(--indigo-500);--cat-indigo-soft:var(--indigo-50);--cat-indigo-strong:var(--indigo-700);--cat-pink:var(--pink-500);--cat-pink-soft:var(--pink-50);--cat-pink-strong:var(--pink-700);--cat-teal:var(--teal-500);--cat-teal-soft:var(--teal-50);--cat-teal-strong:var(--teal-700);--cat-cyan:var(--cyan-500);--cat-cyan-soft:var(--cyan-50);--cat-cyan-strong:var(--cyan-700);--cat-amber:var(--amber-500);--cat-amber-soft:var(--amber-50);--cat-amber-strong:var(--amber-700);--cat-yellow:var(--yellow-500);--cat-yellow-soft:var(--yellow-50);--cat-yellow-strong:var(--yellow-700);--cat-orange:var(--orange-500);--cat-orange-soft:var(--orange-50);--cat-orange-strong:var(--orange-700);--cat-green:var(--green-500);--cat-green-soft:var(--green-50);--cat-green-strong:var(--green-700);--cat-blue:var(--blue-500);--cat-blue-soft:var(--blue-50);--cat-blue-strong:var(--blue-700);--cat-red:var(--red-500);--cat-red-soft:var(--red-50);--cat-red-strong:var(--red-700);--bg-inverse-soft:var(--gray-900);--border-faint:var(--gray-100);--border-soft:var(--gray-150);--text-muted:var(--gray-500);--text-faint:var(--gray-300);--brand-strong:var(--blue-600);--brand-muted:var(--blue-100);--danger-strong:var(--red-700);--success-strong:var(--green-700);--text-on-disabled:var(--gray-500);
+  --text-primary:var(--gray-950);--text-secondary:var(--gray-700);--text-tertiary:var(--gray-600);--text-disabled:var(--gray-400);--text-on-brand:var(--gray-0);
+  --border-default:var(--gray-200);--border-strong:var(--gray-300);
+  --brand-default:var(--blue-500);--brand-soft:var(--blue-50);
+  --danger:var(--red-500);--danger-soft:var(--red-50);--success:var(--green-500);--success-soft:var(--green-50);--warning:var(--amber-700);--warning-soft:var(--amber-50);
+  /* ── 타이포 · 굵기 · 둥글기 · 간격 · 그림자 ── */
+  --font-mono:ui-monospace,Menlo,monospace;--font-sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  --fs-micro:10px;--fs-caption:12px;--fs-body-m:14px;--fs-body-l:16px;--fs-title-m:18px;--fs-title-l:20px;--fs-display:24px;--fs-display-l:28px;
+  --fw-regular:400;--fw-semibold:600;--fw-bold:700;
+  --r-xs:4px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;--r-full:999px;
+  --sp-2:2px;--sp-4:4px;--sp-8:8px;--sp-12:12px;--sp-16:16px;--sp-20:20px;--sp-24:24px;--sp-32:32px;--sp-40:40px;--sp-48:48px;--sp-64:64px;
+  --shadow-card:0 1px 3px rgba(17,20,24,.06),0 1px 2px rgba(17,20,24,.04);--shadow-sheet:0 8px 24px rgba(17,20,24,.12);--shadow-float:0 12px 32px rgba(17,20,24,.18);
+  /* ── 기존 이름(--cl-*)은 Semantic을 가리키게 ── */
+  --cl-bg:var(--bg-page);--cl-surface:var(--bg-surface);--cl-ink:var(--text-primary);--cl-ink2:var(--text-secondary);--cl-ink3:var(--text-tertiary);--cl-line:var(--border-default);
+  --cl-brand:var(--brand-default);--cl-brand-soft:var(--brand-soft);--cl-warn:var(--warning);--cl-warn-soft:var(--warning-soft);
+}
+:root{--bg:var(--bg-page);--card:var(--bg-surface);--ink:var(--text-primary);--ink2:var(--text-secondary);--ink3:var(--text-tertiary);--line:var(--border-default);--brand:var(--brand-default);--ok:var(--success);--ok-soft:var(--success-soft);--dev:var(--cat-purple-strong);--dev-soft:var(--cat-purple-soft)}
+
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fw-regular) var(--fs-body-m)/1.6 var(--font-sans);-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.tabs{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;height:56px;padding:0 24px;background:color-mix(in srgb,var(--bg-surface) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .brand{font-weight:var(--fw-bold);font-size:var(--fs-body-m);margin-right:12px;white-space:nowrap}
+.tabs button{height:36px;padding:0 16px;border-radius:var(--r-sm);font-size:var(--fs-body-m);font-weight:var(--fw-bold);color:var(--ink2);white-space:nowrap}
+.tabs button:hover{background:var(--bg)}
+.tabs button.on{background:var(--ink);color:var(--bg-surface)}
+.tabs .cp{margin-left:auto;color:var(--brand)}
+.page{display:none;max-width:880px;margin:0 auto;padding:40px 24px 120px}
+.page.on{display:block}
+.page.wide{max-width:1280px}
+h1{font-size:var(--fs-display-l);line-height:1.3;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--ink2);margin:0 0 32px;font-size:var(--fs-body-l)}
+.card{background:var(--card);border-radius:var(--r-lg);padding:24px;margin-bottom:12px}
+.card h3{font-size:var(--fs-title-m);line-height:1.4;margin:0 0 6px;letter-spacing:-.01em}
+.card .d{color:var(--ink2);margin:0}
+.no{display:inline-block;color:var(--ink3);font-weight:var(--fw-bold);margin-right:6px}
+/*tag*/.tag{display:inline-block;font-size:var(--fs-caption);font-weight:var(--fw-bold);padding:2px 8px;border-radius:var(--r-xs);margin-left:6px;vertical-align:3px;background:var(--dev-soft);color:var(--dev)}
+ul.ev{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+ul.ev li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:var(--fs-body-m)}
+ul.ev li:last-child{border-bottom:0}
+ul.ev b{color:var(--ink);font-weight:var(--fw-bold)}
+.dir{margin-top:16px;font-weight:var(--fw-bold);font-size:var(--fs-body-m);color:var(--brand)}
+.foot{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.seg{display:flex;background:var(--bg);border-radius:var(--r-sm);padding:3px;flex:none}
+.seg button{height:30px;padding:0 12px;border-radius:var(--r-sm);font-size:var(--fs-caption);font-weight:var(--fw-semibold);color:var(--ink3)}
+.seg button.on{background:var(--bg-surface);color:var(--ink);box-shadow:var(--shadow-card)}
+.seg button.on[data-s="완료"]{color:var(--ok)}
+textarea{flex:1;min-height:36px;font:inherit;font-size:var(--fs-body-m);padding:6px 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--bg-surface);color:var(--ink);resize:vertical}
+textarea:focus{outline:2px solid var(--brand);outline-offset:-1px}
+.pr{margin-top:12px;padding:16px 18px;border-radius:var(--r-md);background:var(--brand-soft)}.pr b{display:block;font-size:var(--fs-caption);color:var(--brand);margin-bottom:6px}.pr ol{margin:0;padding-left:20px}.pr li{padding:3px 0;font-size:var(--fs-body-m);color:var(--ink)}
+
+.wf-t{font-size:var(--fs-title-m);font-weight:var(--fw-bold);margin:40px 0 10px}.wf-t span{font-size:var(--fs-caption);font-weight:var(--fw-semibold);color:var(--ink3);margin-left:8px}
+.wf{background:var(--bg-surface);border:1.5px dashed var(--border-strong);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:12px;font-size:var(--fs-caption);color:var(--text-tertiary)}
+.w-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.w-row.sb,.sb{justify-content:space-between}
+.w-ln{height:10px;border-radius:var(--r-sm);background:var(--border-default);width:100%;margin:4px 0}.w-ln.s{height:8px}
+.w-h{font-size:var(--fs-title-l);font-weight:var(--fw-bold);color:var(--text-secondary)}.w-h.s{font-size:var(--fs-body-m);margin-bottom:8px}
+.w-btn{height:32px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-sm);display:inline-flex;align-items:center;font-weight:var(--fw-semibold)}.w-btn.pri{background:var(--brand);border-color:var(--brand);color:var(--bg-surface)}
+.w-new{position:relative;border:2px solid var(--brand)!important;background:var(--brand-soft)!important;border-radius:var(--r-md);padding:12px 14px;color:var(--ink)}
+.w-new .n,.w-pill .n{position:absolute;top:-10px;left:-10px;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--bg-surface);font-size:var(--fs-caption);font-weight:var(--fw-bold);display:grid;place-items:center}
+.w-steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.st{padding:4px 10px;border-radius:var(--r-full);background:var(--bg-surface);color:var(--text-muted);font-weight:var(--fw-semibold)}.st.done{color:var(--ok)}.st.on{background:var(--ink);color:var(--bg-surface)}.ar{color:var(--text-disabled)}.next{margin-left:auto}
+.w-warn b,.next b{color:var(--ink)}
+.w-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.w-kpi div{background:var(--bg-surface);border-radius:var(--r-sm);padding:10px 12px}.w-kpi small{display:block;color:var(--text-muted)}.w-kpi b{font-size:var(--fs-title-m);color:var(--ink)}
+.w-tabs{display:flex;gap:16px;border-bottom:1px solid var(--border-default);padding-bottom:8px}.w-tabs b{color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:-9px}
+.w-cols{display:flex;gap:12px}.w-box{flex:1;border:1px solid var(--border-default);border-radius:var(--r-md);padding:14px}
+.w-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.w-grid.c2{grid-template-columns:1fr 1fr}.w-grid i{height:30px;border-radius:var(--r-xs);background:var(--bg-page)}.w-grid i.emp{background:repeating-linear-gradient(45deg,var(--bg-page) 0 6px,var(--bg-surface) 6px 12px)}
+.lnk{color:var(--brand);font-weight:var(--fw-semibold)}.lnk.danger{color:var(--danger-strong)}
+.w-prog{display:flex;align-items:center;gap:10px}.w-prog .bar{flex:1;height:6px;border-radius:var(--r-sm);background:var(--bg-surface);overflow:hidden}.w-prog .bar i{display:block;height:100%;background:var(--brand)}
+.w-step{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--border-default);border-radius:var(--r-md);padding:12px 14px}.w-step b{color:var(--ink)}.ck{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ok-soft);color:var(--ok);font-weight:var(--fw-bold)}.w-step.miss{border:2px solid var(--danger)}.w-step.miss .ck{background:var(--danger-soft);color:var(--danger-strong)}
+.chip{padding:2px 8px;border-radius:var(--r-xs);background:var(--bg-page)}.chip.red{background:var(--danger-soft);color:var(--danger-strong)}.chev{margin-left:auto;color:var(--text-disabled)}
+.w-open{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:10px;border-top:1px solid var(--border-default)}
+.w-pill{position:relative;height:30px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-full);display:inline-flex;align-items:center;font-weight:var(--fw-semibold)}.w-pill.on{border-color:var(--brand);color:var(--brand)}.w-pill.dark{background:var(--ink);color:var(--bg-surface);border-color:var(--ink)}.w-pill.w-new{padding:0 12px;border-radius:var(--r-full)}
+.w-in{width:200px;height:32px;border-radius:var(--r-sm);background:var(--bg-page)}
+.w-tbl{border:1px solid var(--border-default);border-radius:var(--r-md);overflow:hidden}.w-tbl .th,.w-tbl .tr{display:grid;grid-template-columns:1.6fr .7fr 2fr .8fr .5fr .7fr .4fr;gap:8px;align-items:center;padding:10px 14px}.w-tbl .th{background:var(--bg-subtle);font-weight:var(--fw-bold)}.w-tbl .tr{border-top:1px solid var(--border-default);color:var(--text-secondary)}
+.w-chip{font-style:normal;padding:2px 8px;border-radius:var(--r-xs);background:var(--ok-soft);color:var(--ok);font-weight:var(--fw-semibold)}
+.todo{padding:4px 8px!important;border-width:1px!important;border-radius:var(--r-xs)!important;font-weight:var(--fw-semibold)}
+.w-li{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--brand-muted);color:var(--ink)}.w-li small{margin-left:auto;color:var(--text-muted)}
+.wf-note{margin:10px 0 0;padding:0 0 0 18px;color:var(--ink2);font-size:var(--fs-body-m)}.wf-note li{padding:2px 0}
+@media(max-width:700px){.w-kpi{grid-template-columns:1fr 1fr}.w-cols{flex-direction:column}.w-tbl{overflow-x:auto}.w-tbl .th,.w-tbl .tr{min-width:720px}.next{margin-left:0}}
+
+.card.done{opacity:.55}
+.summary{font-size:var(--fs-title-l);line-height:1.6;font-weight:var(--fw-semibold);letter-spacing:-.01em}
+.summary em{font-style:normal;color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.shot{background:var(--card);border-radius:var(--r-md);overflow:hidden;cursor:zoom-in}
+.shot img{display:block;width:100%;height:200px;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.shot span{display:block;padding:10px 14px;font-size:var(--fs-body-m);font-weight:var(--fw-semibold)}
+.seg2{display:flex;gap:6px;margin-bottom:20px}
+.seg2 button{height:34px;padding:0 14px;border-radius:var(--r-full);font-size:var(--fs-body-m);font-weight:var(--fw-semibold);background:var(--bg-surface);color:var(--ink2)}
+.seg2 button.on{background:var(--ink);color:var(--bg-surface)}
+.lb{position:fixed;inset:0;z-index:50;background:var(--overlay-scrim);display:none;overflow:auto;padding:40px}
+.lb.on{display:block}.lb img{display:block;max-width:1200px;width:100%;margin:0 auto;border-radius:var(--r-md)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg-surface);padding:10px 16px;border-radius:var(--r-sm);font-size:var(--fs-body-m);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.show{opacity:1}
+@media(max-width:600px){.page{padding:28px 16px 100px}.tabs{padding:0 12px}h1{font-size:var(--fs-display)}.foot{flex-direction:column}.foot textarea{width:100%}}
+
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-16);align-items:start}
+.ba-l{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-tertiary);margin:0 0 var(--sp-8)}.ba-l.aft{color:var(--brand-default)}
+.crop{position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--border-default);background:var(--bg-surface)}
+.crop img{position:absolute;max-width:none}
+.mk{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:var(--r-full);background:var(--danger);color:var(--text-on-brand);font:var(--fw-bold) var(--fs-caption)/24px var(--font-sans);text-align:center;font-style:normal;box-shadow:0 0 0 3px var(--bg-surface)}
+.mk.s{position:static;transform:none;display:inline-block;box-shadow:none}
+.cmp{width:100%;border-collapse:collapse;margin-top:var(--sp-12);background:var(--bg-surface);border-radius:var(--r-lg);overflow:hidden;font-size:var(--fs-body-m)}
+.cmp th{text-align:left;font-size:var(--fs-caption);color:var(--text-tertiary);padding:var(--sp-12) var(--sp-16);border-bottom:1px solid var(--border-default)}
+.cmp td{padding:var(--sp-12) var(--sp-16);border-bottom:1px solid var(--border-default);vertical-align:top;color:var(--text-secondary);width:46%}
+.cmp td:first-child{width:40px}.cmp td.aft{color:var(--text-primary);font-weight:var(--fw-semibold)}
+.cmp tr:last-child td{border-bottom:0}
+.wf .w-new{border-width:1.5px!important}
+@media(max-width:900px){.ba{grid-template-columns:1fr}}
+
+
+.rel{position:relative}.mk.ma{top:-10px;left:-10px;transform:none;z-index:2}.w-step.rel .mk.ma,.w-row.rel>.mk.ma{left:-12px}
+
+.ba .mk,.cmp tbody tr{cursor:pointer}.cmp tbody tr:hover td{background:var(--bg-subtle)}.ba .mk:hover{transform:translate(-50%,-50%) scale(1.15)}.ba .mk.ma:hover{transform:scale(1.15)}
+.md{position:fixed;inset:0;z-index:70;background:var(--overlay-scrim);display:grid;place-items:center;padding:var(--sp-24)}.md[hidden]{display:none}
+.md-c{background:var(--bg-surface);border-radius:var(--r-xl);box-shadow:var(--shadow-float);width:min(1240px,100%);max-height:90vh;overflow:auto;padding:var(--sp-24)}
+.md-h{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--sp-16);margin-bottom:var(--sp-20)}.md-h small{color:var(--text-tertiary);font-size:var(--fs-caption);font-weight:var(--fw-bold)}.md-h h2{margin:var(--sp-4) 0 0;font-size:var(--fs-title-l);line-height:1.4}
+.md-x{width:44px;height:44px;border-radius:var(--r-full);font-size:var(--fs-title-m);color:var(--text-tertiary)}.md-x:hover{background:var(--bg-page)}
+.md-b{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-24)}.md-col p{margin:var(--sp-12) 0 0;color:var(--text-secondary)}.md-col p.aft{color:var(--text-primary);font-weight:var(--fw-semibold)}
+.md-zoom{max-width:100%;border-radius:var(--r-md);border:2px solid var(--danger);box-shadow:var(--shadow-card)}
+.md-after{border-style:solid;padding:var(--sp-16)}.md-after>*{margin:0}
+.md-f{display:flex;align-items:center;gap:var(--sp-8);margin-top:var(--sp-20);padding-top:var(--sp-16);border-top:1px solid var(--border-default);font-size:var(--fs-body-m)}.md-f span{color:var(--text-tertiary)}
+.md-nav{margin-left:auto;display:flex;gap:var(--sp-8)}.md-nav button{height:36px;padding:0 var(--sp-12);border-radius:var(--r-sm);border:1px solid var(--border-default);font-weight:var(--fw-semibold);color:var(--text-primary)}
+@media(max-width:800px){.md-b{grid-template-columns:1fr}}
+
+#p-wf{max-width:none}
+#p-wf .ba{grid-template-columns:1fr;gap:var(--sp-24)}
+#p-wf .ba>div{overflow-x:auto;padding:12px 12px 8px}
+#p-wf .crop,#p-wf .ba .wf{max-width:none;flex:none;box-sizing:border-box}
+#p-wf .cmp{max-width:1400px}
+
+.wnav{position:sticky;top:56px;z-index:8;display:flex;gap:var(--sp-8);padding:var(--sp-12) 0;margin-bottom:var(--sp-16);background:var(--bg-page);overflow-x:auto}
+.wnav button{height:40px;padding:0 var(--sp-16);border-radius:var(--r-full);background:var(--bg-surface);border:1px solid var(--border-default);font-size:var(--fs-body-m);font-weight:var(--fw-bold);color:var(--text-secondary);white-space:nowrap}
+.wnav button.on{background:var(--text-primary);border-color:var(--text-primary);color:var(--text-on-inverse)}
+.wsec{display:none}.wsec.on{display:block}
+.ws-h{display:flex;gap:var(--sp-16);align-items:center;margin:var(--sp-8) 0 var(--sp-20)}.ws-h h2{margin:0;font-size:var(--fs-display)}.ws-h p{margin:var(--sp-4) 0 0;color:var(--text-secondary)}
+.ws-k{width:44px;height:44px;border-radius:var(--r-md);background:var(--text-primary);color:var(--text-on-inverse);display:grid;place-items:center;font-weight:var(--fw-bold);font-size:var(--fs-title-m);flex:none}
+.stg{display:flex;align-items:center;gap:var(--sp-8);margin-top:var(--sp-4);font-size:var(--fs-caption);color:var(--text-disabled)}.stg i{width:16px;height:1px;background:var(--border-strong)}.stg b{color:var(--text-primary)}
+.td{display:flex;flex-direction:column;gap:0;padding:var(--sp-8) var(--sp-16)!important}.td-h{font-weight:var(--fw-bold);padding:var(--sp-8) 0;color:var(--text-primary)}.td-h b{color:var(--brand-default)}
+.td-row{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-12) 0;border-top:1px solid var(--brand-muted)}.td-row b{flex:1;color:var(--text-primary);font-weight:var(--fw-semibold)}.td-who{color:var(--text-tertiary);min-width:140px}
+.td-dot{width:8px;height:8px;border-radius:var(--r-full);background:var(--warning)}.td-dot.red{background:var(--danger)}
+.flow{display:flex;align-items:stretch;gap:var(--sp-12)}.fl-col{flex:1;display:flex;flex-direction:column;gap:var(--sp-8)}.fl-col.mid{flex:.7;justify-content:center}
+.fl-h{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-tertiary)}
+.fl-c{position:relative;border:1px solid var(--border-default);border-radius:var(--r-md);padding:var(--sp-12) var(--sp-16);display:flex;flex-direction:column;gap:var(--sp-4);color:var(--text-primary)}.fl-c small{color:var(--text-tertiary)}
+.fl-c.ok{border-left:4px solid var(--success)}.fl-c.add{border-style:dashed;color:var(--brand-default)}.fl-c.miss{border:2px solid var(--danger)}.fl-c .pct{position:absolute;right:16px;top:14px;font-size:var(--fs-title-m)}
+.fl-more{position:absolute;right:12px;top:10px;color:var(--text-disabled)}
+.fl-ar{align-self:center;font-size:var(--fs-display);color:var(--text-disabled)}
+.fl-site{border-radius:var(--r-lg);background:var(--text-primary);color:var(--text-on-inverse);padding:var(--sp-20);display:flex;flex-direction:column;gap:var(--sp-4);text-align:center}.fl-site b{font-size:var(--fs-title-m)}.fl-site small,.fl-site span{opacity:.7}
+.danger-z{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-16);margin-top:var(--sp-8);padding:var(--sp-12) var(--sp-16);border-radius:var(--r-md);border:1px solid var(--danger-border);color:var(--danger-strong)}.w-btn.dz{border-color:var(--danger);color:var(--danger-strong)}
+.muted{color:var(--text-disabled)}.w-li .tg{font-size:var(--fs-caption);font-weight:var(--fw-bold);padding:0 var(--sp-8);border-radius:var(--r-xs);background:var(--bg-page);color:var(--text-tertiary)}.w-li .tg.site{background:var(--warning-soft);color:var(--warning)}.w-li small.red{color:var(--danger-strong)}
+.rule{display:flex;gap:var(--sp-16);align-items:center;margin-top:var(--sp-12)}.rl{flex:2;border:1px solid var(--border-default);border-radius:var(--r-md);overflow:hidden}.rl>div{display:grid;grid-template-columns:1.6fr 1fr .8fr;gap:var(--sp-8);padding:var(--sp-8) var(--sp-12);border-top:1px solid var(--border-default);font-size:var(--fs-body-m)}.rl .rl-h{border-top:0;background:var(--bg-subtle);font-weight:var(--fw-bold);color:var(--text-tertiary);font-size:var(--fs-caption)}
+.rl-ar{font-size:var(--fs-display);color:var(--text-disabled)}.rl-out{flex:1;display:flex;flex-direction:column;gap:var(--sp-8)}.rl-out div{border-radius:var(--r-md);background:var(--brand-soft);padding:var(--sp-12) var(--sp-16)}.rl-out b{display:block}.rl-out span{color:var(--text-secondary);font-size:var(--fs-body-m)}
+@media(max-width:800px){.rule{flex-direction:column}}
+
+/* ── 디자인 비교 ── */
+#p-cmp{max-width:none;padding:var(--sp-24) var(--sp-24) var(--sp-64)}
+.cx-bar{position:sticky;top:56px;z-index:8;display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-12) 0;margin-bottom:var(--sp-16);background:var(--bg-page);flex-wrap:wrap}
+.cx-scr,.cx-mode{display:flex;gap:var(--sp-4);padding:var(--sp-4);background:var(--bg-surface);border:1px solid var(--border-default);border-radius:var(--r-md)}
+.cx-scr button,.cx-mode button{height:36px;padding:0 var(--sp-16);border-radius:var(--r-sm);font-size:var(--fs-body-m);font-weight:var(--fw-bold);color:var(--text-tertiary)}
+.cx-scr button.on{background:var(--text-primary);color:var(--text-on-inverse)}
+.cx-mode button.on{background:var(--brand-soft);color:var(--brand-default)}
+.cx-mode button[data-m=asis].on{background:var(--bg-muted);color:var(--text-primary)}
+.cx-hint{font-size:var(--fs-caption);color:var(--text-muted)}
+.cx-main{display:flex;gap:var(--sp-20);align-items:flex-start}
+.cx-stage{flex:none;display:flex;gap:var(--sp-16);overflow-x:auto;max-width:100%}
+.cx-side{position:sticky;top:130px;width:340px;flex:none;background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-20);max-height:calc(100vh - 150px);overflow:auto}
+.cx-side h3{margin:0 0 var(--sp-4);font-size:var(--fs-title-m)}
+.cx-side>p{margin:0 0 var(--sp-16);font-size:var(--fs-body-m);color:var(--text-secondary)}
+.cx-ch{display:flex;gap:var(--sp-12);padding:var(--sp-12) 0;border-top:1px solid var(--border-default);cursor:pointer}
+.cx-ch:hover .cx-a{color:var(--brand-default)}
+.cx-ch .pin{position:static;flex:none}
+.cx-b{font-size:var(--fs-caption);color:var(--text-tertiary);text-decoration:line-through;text-decoration-color:var(--text-disabled)}
+.cx-a{font-size:var(--fs-body-m);font-weight:var(--fw-semibold);color:var(--text-primary);margin-top:var(--sp-2)}
+.cx-fr{flex:none;position:relative}
+.cx-lab{display:flex;align-items:center;gap:var(--sp-8);height:32px;font-size:var(--fs-body-m);font-weight:var(--fw-bold);color:var(--text-tertiary)}
+.cx-lab.new{color:var(--brand-default)}
+.cx-win{width:1440px;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sheet);background:var(--bg-surface);position:relative}
+.cx-win>img{display:block;width:1440px}
+.cx-both .cx-fr{zoom:var(--z,.5)}
+.pin{position:absolute;z-index:5;width:28px;height:28px;border-radius:var(--r-full);background:var(--danger);color:var(--text-on-brand);font:var(--fw-bold) var(--fs-body-m)/28px var(--font-sans);text-align:center;box-shadow:0 0 0 3px var(--bg-surface),var(--shadow-card);transform:translate(-50%,-50%)}
+.pin.new{background:var(--brand-default)}
+.cx-win [data-n]{position:relative}
+.cx-win [data-n]>.pin{left:-6px;top:-6px;transform:none}
+.flash{animation:fl 1.2s ease 2}@keyframes fl{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--brand-default) 35%,transparent)}}
+
+/* ── 시안 화면 (1440) ── */
+.ad{display:flex;min-height:900px;background:var(--bg-page);font:var(--fw-regular) var(--fs-body-m)/1.5 var(--font-sans);color:var(--text-primary);text-align:left}
+.ad svg{width:20px;height:20px;fill:currentColor;flex:none}
+.ad button{font:inherit;color:inherit;cursor:default}
+.ad-sb{width:232px;flex:none;background:var(--bg-surface);border-right:1px solid var(--border-default);padding:var(--sp-16) var(--sp-12);display:flex;flex-direction:column;gap:var(--sp-2)}
+.ad-brand{display:flex;align-items:center;gap:var(--sp-12);font-weight:var(--fw-bold);font-size:var(--fs-title-m);padding:var(--sp-4) var(--sp-8) var(--sp-16)}
+.ad-brand span{width:32px;height:32px;border-radius:var(--r-sm);background:var(--brand-default);color:var(--text-on-brand);display:grid;place-items:center;font-size:var(--fs-body-m)}
+.ad-sb a{display:flex;align-items:center;gap:var(--sp-12);height:40px;padding:0 var(--sp-12);border-radius:var(--r-sm);color:var(--text-secondary);font-weight:var(--fw-semibold)}
+.ad-sb a svg{color:var(--icon-default)}
+.ad-sb a.on{background:var(--brand-soft);color:var(--brand-default)}.ad-sb a.on svg{color:var(--brand-default)}
+.ad-sb kbd{margin-left:auto;font:var(--fw-semibold) var(--fs-micro) var(--font-sans);color:var(--text-muted);border:1px solid var(--border-default);border-radius:var(--r-xs);padding:0 var(--sp-4)}
+.ad-sb small{font-size:var(--fs-caption);color:var(--text-muted);padding:var(--sp-12) var(--sp-12) var(--sp-4)}
+.ad-gap{height:var(--sp-12)}
+.ad-me{margin-top:auto;display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-16) var(--sp-8) 0;border-top:1px solid var(--border-default)}
+.ad-me b{display:block;font-size:var(--fs-body-m)}.ad-me small{padding:0;font-size:var(--fs-caption);color:var(--text-tertiary)}
+.av{width:32px;height:32px;border-radius:var(--r-full);background:var(--bg-muted);color:var(--brand-strong);display:inline-grid;place-items:center;font-weight:var(--fw-bold);font-size:var(--fs-caption);flex:none}
+.av.sm{width:24px;height:24px}.av.add{background:var(--bg-surface);border:1.5px dashed var(--border-strong);color:var(--text-muted)}
+.ad-main{flex:1;min-width:0;padding:var(--sp-32) var(--sp-40) var(--sp-48)}
+.crumb{display:flex;align-items:center;gap:var(--sp-4);font-size:var(--fs-body-m);color:var(--text-tertiary)}.crumb svg{width:16px;height:16px}.crumb b{color:var(--text-primary);font-weight:var(--fw-semibold)}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;margin:var(--sp-16) 0 var(--sp-20)}
+.hd-meta{display:flex;align-items:center;gap:var(--sp-8);font-size:var(--fs-body-m);color:var(--text-tertiary);font-weight:var(--fw-semibold)}
+.hd-t{font-size:var(--fs-display);font-weight:var(--fw-bold);margin:var(--sp-4) 0;letter-spacing:-.02em}
+.hd-sub{color:var(--text-tertiary)}.hd-sub a{color:var(--brand-default);font-weight:var(--fw-semibold)}
+.hd-act{display:flex;gap:var(--sp-8)}
+.stage{display:flex;align-items:center;gap:var(--sp-8);margin-top:var(--sp-12);font-size:var(--fs-caption);font-weight:var(--fw-semibold);color:var(--text-disabled)}
+.stage i{width:20px;height:1px;background:var(--border-strong)}.stage .done{color:var(--text-tertiary)}.stage .on{color:var(--success-strong)}
+.chip{display:inline-flex;align-items:center;gap:var(--sp-2);height:24px;padding:0 var(--sp-8);border-radius:var(--r-xs);font-size:var(--fs-caption);font-weight:var(--fw-bold)}
+.chip svg{width:16px;height:16px}.chip.ok{background:var(--success-soft);color:var(--success-strong)}.chip.warn{background:var(--warning-soft);color:var(--warning)}
+.b-p,.b-o,.b-s,.b-d,.b-i{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-4);height:36px;padding:0 var(--sp-12);border-radius:var(--r-sm);font-weight:var(--fw-semibold);font-size:var(--fs-body-m);white-space:nowrap}
+.b-p{background:var(--brand-default);color:var(--text-on-brand)!important}.b-p.lg{height:40px;padding:0 var(--sp-16)}
+.b-o{background:var(--bg-surface);border:1px solid var(--border-default)}
+.b-s{height:32px;background:var(--brand-soft);color:var(--brand-default)!important}
+.b-d{border:1px solid var(--danger);color:var(--danger-strong)!important;background:var(--bg-surface)}
+.b-i{width:36px;padding:0;background:var(--bg-surface);border:1px solid var(--border-default)}.b-i.sm{width:28px;height:28px;border:0}
+.b-p svg,.b-o svg,.b-i svg{width:18px;height:18px}
+.todo{background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-8) var(--sp-20);margin-bottom:var(--sp-12);box-shadow:inset 3px 0 0 var(--warning)}
+.todo-h{font-weight:var(--fw-bold);padding:var(--sp-12) 0 var(--sp-8)}.todo-h b{color:var(--warning)}
+.todo-r{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-12) 0;border-top:1px solid var(--border-default)}
+.todo-r>div{flex:1}.todo-r b{font-weight:var(--fw-semibold)}.todo-r small{display:block;color:var(--text-tertiary);font-size:var(--fs-caption)}
+.dot{width:8px;height:8px;border-radius:var(--r-full);flex:none}.dot.red{background:var(--danger)}.dot.amber{background:var(--warning)}
+.who{display:flex;align-items:center;gap:var(--sp-8);width:150px;color:var(--text-secondary);font-size:var(--fs-body-m)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-12);margin-bottom:var(--sp-24)}
+.kc{background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-16) var(--sp-20)}
+.kc small{display:flex;align-items:center;gap:var(--sp-4);color:var(--text-tertiary);font-size:var(--fs-caption);font-weight:var(--fw-semibold)}.kc small .info{width:14px;height:14px;color:var(--text-muted)}
+.kc b{display:block;font-size:var(--fs-display);font-weight:var(--fw-bold);margin:var(--sp-4) 0 var(--sp-2);letter-spacing:-.02em}.kc b.red{color:var(--danger-strong)}
+.kc span{font-size:var(--fs-caption);color:var(--text-tertiary)}
+.bar{height:6px;border-radius:var(--r-full);background:var(--bg-muted);overflow:hidden;margin:var(--sp-4) 0}.bar i{display:block;height:100%;background:var(--brand-default);border-radius:inherit}
+.tabs{display:flex;gap:var(--sp-24);border-bottom:1px solid var(--border-default);margin-bottom:var(--sp-20)}
+.tabs>*{padding:var(--sp-12) 0;font-size:var(--fs-body-l);font-weight:var(--fw-semibold);color:var(--text-tertiary)}
+.tabs b{color:var(--text-primary);font-weight:var(--fw-bold);box-shadow:inset 0 -2px 0 var(--text-primary)}.tabs em{font-style:normal;font-size:var(--fs-caption);margin-left:var(--sp-2)}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:var(--sp-12)}.col{display:flex;flex-direction:column;gap:var(--sp-12)}
+.card{background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-20)}
+.card-h{display:flex;align-items:center;gap:var(--sp-8);margin-bottom:var(--sp-16)}.card-h h3{margin:0 var(--sp-8) 0 0;font-size:var(--fs-title-m)}
+.sp{flex:1}.more{color:var(--text-tertiary);font-size:var(--fs-body-m)}
+.seg{display:inline-flex;padding:var(--sp-2);border-radius:var(--r-sm);background:var(--bg-page)}
+.seg button{height:28px;padding:0 var(--sp-12);border-radius:6px;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-tertiary)}
+.seg button.on{background:var(--bg-surface);color:var(--text-primary);box-shadow:var(--shadow-card)}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-16) var(--sp-20);margin:0}
+.fields dt{font-size:var(--fs-caption);color:var(--text-tertiary)}.fields dd{margin:var(--sp-2) 0 0;font-weight:var(--fw-semibold)}
+.fields .empty dd{color:var(--warning);font-weight:var(--fw-semibold)}
+.sum{margin-top:var(--sp-16);padding-top:var(--sp-12);border-top:1px solid var(--border-default);font-size:var(--fs-caption);color:var(--text-tertiary)}
+.row-link{display:flex;align-items:center;gap:var(--sp-12);background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-16) var(--sp-20)}
+.row-link span{color:var(--text-tertiary);font-weight:var(--fw-semibold)}.row-link em{margin-left:auto;font-style:normal;color:var(--brand-default);font-weight:var(--fw-semibold);display:flex;align-items:center}.row-link em svg{width:16px;height:16px}
+.own{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-16)}.own>div{display:flex;gap:var(--sp-8);align-items:center}.own small{display:block;font-size:var(--fs-caption);color:var(--text-tertiary)}.own .none b{color:var(--brand-default)}
+.log{list-style:none;margin:0;padding:0}.log li{padding:var(--sp-8) 0;border-top:1px solid var(--border-default)}.log li:first-child{border-top:0}.log b{display:block;font-size:var(--fs-body-m);font-weight:var(--fw-semibold)}.log small{color:var(--text-tertiary);font-size:var(--fs-caption)}
+/* B */
+.flow-h{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-16)}.flow-h h3{margin:0;font-size:var(--fs-title-m)}
+.flow2{display:flex;align-items:stretch;gap:var(--sp-8);background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-24)}
+.fc{flex:1;display:flex;flex-direction:column;gap:var(--sp-8)}.fc.mid{flex:.75;justify-content:center}
+.fc-h{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-tertiary);margin-bottom:var(--sp-4)}
+.arr{align-self:center;color:var(--text-disabled)}.arr svg{width:28px;height:28px}
+.node{border:1px solid var(--border-default);border-radius:var(--r-md);padding:var(--sp-12) var(--sp-16);display:flex;flex-direction:column;gap:var(--sp-4);background:var(--bg-surface);text-align:left}
+.node.ok{box-shadow:inset 3px 0 0 var(--success)}
+.node-t{display:flex;align-items:center;gap:var(--sp-8)}.node-t b{flex:1}.node small{color:var(--text-tertiary);font-size:var(--fs-caption)}
+.node .pct{font-size:var(--fs-title-m);font-weight:var(--fw-bold)}
+.node.add{flex-direction:row;align-items:center;border-style:dashed;color:var(--brand-default);font-weight:var(--fw-semibold)}.node.add svg{width:18px;height:18px}.node.add .pills{margin-left:auto}
+.node.miss{border:2px solid var(--warning);box-shadow:none}
+.pills{display:flex;flex-wrap:wrap;gap:var(--sp-4)}.pills span{height:24px;padding:0 var(--sp-8);border-radius:var(--r-xs);background:var(--bg-page);font-size:var(--fs-caption);font-weight:var(--fw-semibold);color:var(--text-secondary);display:inline-flex;align-items:center}
+.pills.on span{background:var(--brand-soft);color:var(--brand-default)}
+.ask{margin-top:var(--sp-8);padding-top:var(--sp-8);border-top:1px solid var(--border-default);display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap;font-size:var(--fs-body-m)}.ask .seg{margin-left:auto}
+.site{border-radius:var(--r-lg);background:var(--bg-inverse);color:var(--text-on-inverse);padding:var(--sp-24) var(--sp-16);text-align:center;display:flex;flex-direction:column;gap:var(--sp-4)}.site b{font-size:var(--fs-title-m)}.site small,.site span{opacity:.7;font-size:var(--fs-caption)}
+.danger{display:flex;align-items:center;justify-content:space-between;margin-top:var(--sp-24);padding:var(--sp-16) var(--sp-20);border-radius:var(--r-lg);border:1px solid var(--danger-border);background:var(--bg-surface)}.danger b{display:block;color:var(--danger-strong)}.danger small{color:var(--text-tertiary)}
+/* C */
+.pg-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-20)}.pg-h .hd-t{margin:0}
+.tools{display:flex;align-items:center;gap:var(--sp-8);margin-bottom:var(--sp-12)}
+.search{display:flex;align-items:center;gap:var(--sp-8);width:280px;height:40px;padding:0 var(--sp-12);border-radius:var(--r-sm);background:var(--bg-surface);color:var(--text-muted)}.search svg{width:18px;height:18px}
+.chips{display:flex;gap:var(--sp-8);align-items:center}
+.chips button{height:36px;padding:0 var(--sp-12);border-radius:var(--r-full);border:1px solid var(--border-default);background:var(--bg-surface);font-weight:var(--fw-semibold);display:inline-flex;align-items:center;gap:var(--sp-2)}
+.chips button svg{width:16px;height:16px}.chips button.on{background:var(--text-primary);border-color:var(--text-primary);color:var(--text-on-inverse)}.chips button.red{color:var(--danger-strong);border-color:var(--danger-border)}
+.vr{width:1px;height:20px;background:var(--border-default)}
+.alert{display:flex;align-items:center;gap:var(--sp-8);padding:var(--sp-12) var(--sp-16);border-radius:var(--r-md);background:var(--warning-soft);margin-bottom:var(--sp-12)}
+.alert b{color:var(--warning);margin-right:var(--sp-8)}.alert button{height:30px;padding:0 var(--sp-12);border-radius:var(--r-full);background:var(--bg-surface);font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-primary)}
+.stat{font-size:var(--fs-caption);color:var(--text-tertiary);margin-bottom:var(--sp-8)}
+.tb{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg-surface);border-radius:var(--r-lg);overflow:hidden}
+.tb th{text-align:left;font-size:var(--fs-caption);color:var(--text-tertiary);font-weight:var(--fw-semibold);padding:var(--sp-12) var(--sp-16);border-bottom:1px solid var(--border-default);background:var(--bg-subtle);white-space:nowrap}
+.tb td{padding:var(--sp-12) var(--sp-16);border-bottom:1px solid var(--border-default);vertical-align:middle}
+.tb .r{text-align:right}.tb td b{font-weight:var(--fw-semibold)}
+.tb td small{color:var(--text-muted);font-size:var(--fs-caption);margin-right:var(--sp-8)}.tb td em{display:block;font-style:normal;font-size:var(--fs-caption);color:var(--text-tertiary)}
+.task{display:inline-flex;align-items:center;gap:var(--sp-8);font-weight:var(--fw-semibold);color:var(--warning)}.task.red{color:var(--danger-strong)}
+.task u{text-decoration:none;height:26px;padding:0 var(--sp-8);border-radius:var(--r-xs);background:var(--brand-soft);color:var(--brand-default);font-size:var(--fs-caption);display:inline-flex;align-items:center}
+.per{color:var(--text-tertiary)}.per b{color:var(--text-primary)}
+.tb .bar{width:140px}
+/* D */
+.month{font-size:var(--fs-title-l);margin:0 var(--sp-4)}
+.jobs{display:grid;grid-template-columns:1fr 340px;gap:var(--sp-16)}
+.cal{background:var(--bg-surface);border-radius:var(--r-lg);overflow:hidden}
+.cal-h{display:grid;grid-template-columns:repeat(7,1fr);font-size:var(--fs-caption);font-weight:var(--fw-semibold);color:var(--text-tertiary);text-align:center;padding:var(--sp-8) 0;border-bottom:1px solid var(--border-default)}
+.cal-h .sun{color:var(--danger)}.cal-h .sat{color:var(--day-sat)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr)}
+.cal-g>div{min-height:112px;border-right:1px solid var(--border-faint);border-bottom:1px solid var(--border-faint);padding:var(--sp-8);display:flex;flex-direction:column;gap:var(--sp-4)}
+.cal-g .d{font-size:var(--fs-caption);font-weight:var(--fw-semibold);color:var(--text-secondary)}.cal-g .out .d{color:var(--text-disabled)}
+.cal-g .today{background:var(--brand-soft)}.cal-g .today .d{color:var(--brand-default)}
+.cal-g .ev{font-size:var(--fs-caption);height:22px;padding:0 var(--sp-8);border-radius:var(--r-xs);background:var(--bg-page);color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:22px}
+.cal-g .ev.me{background:var(--brand-soft);color:var(--brand-default);font-weight:var(--fw-semibold)}.cal-g .ev.late{background:var(--danger-soft);color:var(--danger-strong);font-weight:var(--fw-semibold)}
+.mine{background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-8) var(--sp-16) var(--sp-16)}
+.mine-h{display:flex;align-items:baseline;gap:var(--sp-8);padding:var(--sp-12) 0 var(--sp-8)}.mine-h b{font-size:var(--fs-title-m)}.mine-h em{font-style:normal;font-weight:var(--fw-bold);color:var(--brand-default);font-size:var(--fs-title-m)}.mine-h em.g{color:var(--text-tertiary)}
+.mine-h small,.mine-h a{margin-left:auto;font-size:var(--fs-caption);color:var(--text-tertiary)}.mine-h.sub{margin-top:var(--sp-16)}
+.mi{display:flex;align-items:center;gap:var(--sp-8);padding:var(--sp-12) 0;border-top:1px solid var(--border-default)}
+.mi>div{flex:1;min-width:0}.mi b{display:block;font-size:var(--fs-body-m);font-weight:var(--fw-semibold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{font-size:var(--fs-caption);color:var(--text-tertiary)}
+.tg{flex:none;height:22px;padding:0 var(--sp-8);border-radius:var(--r-xs);background:var(--bg-page);font-size:var(--fs-micro);font-weight:var(--fw-bold);color:var(--text-tertiary);display:inline-flex;align-items:center}.tg.site{background:var(--warning-soft);color:var(--warning)}
+.due{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-secondary);flex:none}.due.red{color:var(--danger-strong)}
+.ppl{white-space:nowrap;font-size:var(--fs-body-m);color:var(--text-primary)}.ppl i{font-style:normal;margin-left:var(--sp-4);padding:0 var(--sp-8);border-radius:var(--r-full);background:var(--bg-muted);color:var(--text-secondary);font-size:var(--fs-caption);font-weight:var(--fw-semibold)}
+.cx-open{margin-left:auto;display:inline-flex;align-items:center;gap:var(--sp-4);height:40px;padding:0 var(--sp-16);border-radius:var(--r-sm);background:var(--brand-default);color:var(--text-on-brand);font-weight:var(--fw-semibold);text-decoration:none}.cx-open svg{width:16px;height:16px;fill:currentColor}.cx-open[hidden]{display:none}
+/* ── 현장 분석 탭 (#p-ana) ── */
+#p-ana{max-width:1200px}
+#p-ana .an-meta{display:flex;flex-wrap:wrap;gap:var(--sp-8);margin:0 0 var(--sp-24)}
+#p-ana .an-nav{position:sticky;top:56px;z-index:6;display:flex;gap:var(--sp-8);padding:var(--sp-12) 0;margin:0 0 var(--sp-24);background:var(--bg-page);overflow-x:auto;scrollbar-width:none}
+#p-ana .an-nav button{flex:none;height:36px;padding:0 var(--sp-16);border-radius:var(--r-full);background:var(--bg-surface);border:1px solid var(--border-default);font-size:var(--fs-body-m);font-weight:var(--fw-semibold);color:var(--text-secondary)}
+#p-ana .an-nav button.on{background:var(--text-primary);border-color:var(--text-primary);color:var(--bg-surface)}
+#p-ana .an-sec{display:none}
+#p-ana .an-sec.on{display:block}
+#p-ana h2{font-size:var(--fs-display);line-height:1.35;letter-spacing:-.02em;margin:var(--sp-48) 0 var(--sp-8)}
+#p-ana .an-sec>h2:first-child{margin-top:0}
+#p-ana h2+.an-lead{margin-top:0}
+#p-ana h3{font-size:var(--fs-title-m);line-height:1.4;margin:0 0 var(--sp-12)}
+#p-ana h4{font-size:var(--fs-body-l);line-height:1.4;margin:var(--sp-24) 0 var(--sp-8)}
+#p-ana .an-lead{color:var(--text-secondary);font-size:var(--fs-body-l);margin:0 0 var(--sp-20)}
+#p-ana .an-box{background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-24);margin:0 0 var(--sp-16)}
+#p-ana .an-box>h3:first-child{display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap}
+#p-ana .an-box p{margin:0 0 var(--sp-8)}
+#p-ana .an-muted{color:var(--text-tertiary)}
+#p-ana .an-sub{color:var(--text-secondary);font-size:var(--fs-body-m);margin:0 0 var(--sp-16)}
+
+/* 배지 — DS kv-badge 규격(높이 22 · 좌우 8 · r-sm · 12 bold) */
+#p-ana .b{display:inline-flex;align-items:center;height:22px;padding:0 var(--sp-8);border-radius:var(--r-sm);background:var(--bg-muted);color:var(--text-secondary);font-size:var(--fs-caption);font-weight:var(--fw-bold);white-space:nowrap;vertical-align:1px}
+#p-ana .b.red{background:var(--danger-soft);color:var(--danger-strong)}
+#p-ana .b.amb{background:var(--warning-soft);color:var(--warning)}
+#p-ana .b.blue{background:var(--brand-soft);color:var(--brand-strong)}
+#p-ana .b.green{background:var(--success-soft);color:var(--success-strong)}
+#p-ana .b.pur{background:var(--cat-purple-soft);color:var(--cat-purple-strong)}
+#p-ana .b.ink{background:var(--text-primary);color:var(--bg-surface)}
+#p-ana code{font-family:var(--font-mono);font-size:var(--fs-caption);background:var(--bg-muted);color:var(--text-secondary);padding:1px var(--sp-4);border-radius:var(--r-xs);word-break:break-all}
+
+/* 숫자 줄 */
+#p-ana .an-kpi{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 var(--sp-24);background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-20) 0}
+#p-ana .an-kpi>div{padding:0 var(--sp-24);border-left:1px solid var(--border-default)}
+#p-ana .an-kpi>div:first-child{border-left:0}
+#p-ana .an-kpi span{display:block;font-size:var(--fs-caption);color:var(--text-tertiary)}
+#p-ana .an-kpi b{display:block;font-size:var(--fs-display-l);line-height:1.3;letter-spacing:-.02em}
+#p-ana .an-kpi small{display:block;font-size:var(--fs-caption);color:var(--text-secondary)}
+
+/* 표 */
+#p-ana .an-tw{overflow-x:auto;margin:0 calc(-1*var(--sp-8))}
+#p-ana table.t{width:100%;border-collapse:collapse;font-size:var(--fs-body-m);line-height:1.55}
+#p-ana .t th{text-align:left;font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-tertiary);padding:var(--sp-8);border-bottom:1px solid var(--border-strong);white-space:nowrap;vertical-align:bottom}
+#p-ana .t td{padding:var(--sp-12) var(--sp-8);border-bottom:1px solid var(--border-default);vertical-align:top}
+#p-ana .t tr:last-child td{border-bottom:0}
+#p-ana .t td:first-child{font-weight:var(--fw-semibold);white-space:nowrap}
+#p-ana .t td.w{white-space:normal}
+#p-ana .t .grp td{background:var(--bg-subtle);font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-tertiary);padding:var(--sp-8)}
+#p-ana .t .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#p-ana .t td ul{margin:0;padding-left:var(--sp-16)}
+#p-ana .t td li+li{margin-top:var(--sp-2)}
+#p-ana .t .hl td{background:color-mix(in srgb,var(--danger-soft) 55%,transparent)}
+
+/* 화면 구역 그림 */
+#p-ana .wf{display:grid;gap:var(--sp-8);background:var(--bg-page);border-radius:var(--r-md);padding:var(--sp-16);margin:0 0 var(--sp-16)}
+#p-ana .wf div{position:relative;display:flex;align-items:center;gap:var(--sp-8);min-height:36px;padding:var(--sp-8) var(--sp-12);background:var(--bg-surface);border:1px dashed var(--border-strong);border-radius:var(--r-sm);font-size:var(--fs-caption);color:var(--text-secondary)}
+#p-ana .wf i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:var(--r-full);background:var(--danger);color:#fff;font-style:normal;font-size:var(--fs-caption);font-weight:var(--fw-bold)}
+#p-ana .wf .r2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-8);padding:0;border:0;background:none}
+#p-ana .wf .tall{min-height:96px;align-items:flex-start}
+#p-ana .no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:var(--r-full);background:var(--danger);color:#fff;font-size:var(--fs-caption);font-weight:var(--fw-bold);flex:none}
+
+/* 핵심 발견 */
+#p-ana .fd{display:grid;grid-template-columns:28px 1fr;gap:var(--sp-4) var(--sp-12);padding:var(--sp-20) 0;border-top:1px solid var(--border-default)}
+#p-ana .fd:first-of-type{border-top:0;padding-top:0}
+#p-ana .fd>.n{grid-row:span 4;font-size:var(--fs-title-m);font-weight:var(--fw-bold);color:var(--text-tertiary);line-height:1.4}
+#p-ana .fd h3{margin:0;display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap}
+#p-ana .fd p{margin:0;color:var(--text-secondary)}
+#p-ana .fd .to{color:var(--brand-strong)}
+
+/* 클릭 순서 */
+#p-ana .steps{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-4);margin:0}
+#p-ana .steps span{display:inline-flex;align-items:center;height:24px;padding:0 var(--sp-8);border-radius:var(--r-xs);background:var(--bg-muted);font-size:var(--fs-caption);color:var(--text-primary);white-space:nowrap}
+#p-ana .steps span.x{background:var(--danger-soft);color:var(--danger-strong)}
+#p-ana .steps em{font-style:normal;font-size:var(--fs-caption);color:var(--text-tertiary)}
+
+/* 시나리오 카드 */
+#p-ana .sc{background:var(--bg-surface);border-radius:var(--r-lg);padding:var(--sp-24);margin:0 0 var(--sp-12)}
+#p-ana .sc>h3{display:flex;align-items:center;gap:var(--sp-8);flex-wrap:wrap;margin:0 0 var(--sp-16)}
+#p-ana .sc>h3 .id{font-family:var(--font-mono);font-size:var(--fs-caption);color:var(--text-tertiary)}
+#p-ana .sc dl{display:grid;grid-template-columns:96px 1fr;gap:var(--sp-12) var(--sp-16);margin:0}
+#p-ana .sc dt{font-size:var(--fs-caption);font-weight:var(--fw-bold);color:var(--text-tertiary);padding-top:2px}
+#p-ana .sc dd{margin:0}
+#p-ana .sc dd.fix{color:var(--brand-strong)}
+#p-ana .sc dd ul{margin:0;padding-left:var(--sp-16)}
+
+/* 상태 흐름 */
+#p-ana .flow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-8);margin:0 0 var(--sp-12)}
+#p-ana .flow .ar{color:var(--text-tertiary)}
+#p-ana .cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-16)}
+#p-ana .cols>.an-box{margin:0}
+#p-ana ul.li{margin:0;padding-left:var(--sp-20)}
+#p-ana ul.li li{margin:0 0 var(--sp-8)}
+@media (max-width:900px){#p-ana .an-kpi{grid-template-columns:repeat(2,1fr);row-gap:var(--sp-16)}#p-ana .cols{grid-template-columns:1fr}#p-ana .sc dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bldg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 8h.01M15 8h.01M9 12h.01M15 12h.01M10 20.5v-4h4v4"/></g></symbol><symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.5"/><path d="M8 21l2-7-2.5-3.5L12 9l4.5 1.5L14 14l2 7"/></g></symbol><symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-7-6.1-7-11.6a7 7 0 0 1 14 0c0 5.5-7 11.6-7 11.6z"/><circle cx="12" cy="9.8" r="2.6"/></g></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5A8 8 0 0 0 6.3 6.3L4 8.5"/><path d="M4 3.5v5h5"/><path d="M4 12.5a8 8 0 0 0 13.7 5.2l2.3-2.2"/><path d="M20 20.5v-5h-5"/></g></symbol><symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.4-7.5 9.9-4.4-1.5-7.5-5.3-7.5-9.9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></g></symbol><symbol id="i-phone-call" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5a5 5 0 0 1 6 6"/><path d="M14.5 7.5a1.5 1.5 0 0 1 2 2"/><path d="M22 16.92v2.6a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 3.8 2 2 0 0 1 4.11 1.8h2.6a2 2 0 0 1 2 1.72c.12.9.35 1.8.68 2.65a2 2 0 0 1-.45 2.11L7.8 9.4a16 16 0 0 0 6.8 6.8l1.12-1.14a2 2 0 0 1 2.11-.45c.85.33 1.75.56 2.65.68A2 2 0 0 1 22 16.92z"/></g></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></g></symbol><symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></g></symbol><symbol id="i-add" viewBox="0 -960 960 960"><path d="M450-450H230q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h220v-220q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v220h220q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H510v220q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-220Z"/></symbol><symbol id="i-calendar_month" viewBox="0 -960 960 960"><path d="M180-80q-24 0-42-18t-18-42v-620q0-24 18-42t42-18h65v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q310-861.6 310-848v28h340v-28q0-13.6 9-22.8 9-9.2 23.02-9.2t23.5 9.2Q715-861.6 715-848v28h65q24 0 42 18t18 42v620q0 24-18 42t-42 18H180Zm0-60h600v-430H180v430Zm0-490h600v-130H180v130Zm0 0v-130 130Zm300 230q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-188.5-11.5Q280-423 280-440t11.5-28.5Q303-480 320-480t28.5 11.5Q360-457 360-440t-11.5 28.5Q337-400 320-400t-28.5-11.5ZM640-400q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-188.5-11.5Q280-263 280-280t11.5-28.5Q303-320 320-320t28.5 11.5Q360-297 360-280t-11.5 28.5Q337-240 320-240t-28.5-11.5ZM640-240q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></symbol><symbol id="i-call" viewBox="0 0 24 24"><!-- Lucide phone (ISC), shadcn/ui 기본 아이콘 세트. 채움형으로 사용 --><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.6"/></g><circle cx="12" cy="17" r="1.2" fill="currentColor"/></symbol><symbol id="i-arrow_back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-check" viewBox="0 -960 960 960"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></symbol><symbol id="i-swap_vert" viewBox="0 -960 960 960"><path d="M320-440v-287L217-624l-57-56 200-200 200 200-57 56-103-103v287h-80ZM600-80 400-280l57-56 103 103v-287h80v287l103-103 57 56L600-80Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="M480-438 270-228q-9 9-21 9t-21-9q-9-9-9-21t9-21l210-210-210-210q-9-9-9-21t9-21q9-9 21-9t21 9l210 210 210-210q9-9 21-9t21 9q9 9 9 21t-9 21L522-480l210 210q9 9 9 21t-9 21q-9 9-21 9t-21-9L480-438Z"/></symbol><symbol id="i-description" viewBox="0 -960 960 960"><path d="M349-250h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5Zm0-170h262q12.75 0 21.38-8.68 8.62-8.67 8.62-21.5 0-12.82-8.62-21.32-8.63-8.5-21.38-8.5H349q-12.75 0-21.37 8.68-8.63 8.67-8.63 21.5 0 12.82 8.63 21.32 8.62 8.5 21.37 8.5ZM220-80q-24 0-42-18t-18-42v-680q0-24 18-42t42-18h336q12.44 0 23.72 5T599-862l183 183q8 8 13 19.28 5 11.28 5 23.72v496q0 24-18 42t-42 18H220Zm331-584v-156H220v680h520v-494H581q-12.75 0-21.37-8.63Q551-651.25 551-664ZM220-820v186-186 680-680Z"/></symbol><symbol id="i-edit_note" viewBox="0 -960 960 960"><path d="M190-410q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h240q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm0-165q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h410q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H190Zm330 550v-81q0-5.57 2-10.78 2-5.22 7-10.22l211.61-210.77q9.11-9.12 20.25-13.18Q772-520 783-520q12 0 23 4.5t20 13.5l37 37q9 9 13 20t4 22q0 11-4.5 22.5t-13.58 20.62L652-169q-5 5-10.22 7-5.21 2-10.78 2h-81q-12.75 0-21.37-8.63Q520-177.25 520-190Zm300-233-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-141-19-18 37 37-18-19Z"/></symbol><symbol id="i-keyboard_arrow_down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-keyboard_arrow_up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-notifications" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chevron_left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chevron_right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-home" viewBox="0 -960 960 960"><path d="M220-180h150v-220q0-12.75 8.63-21.38Q387.25-430 400-430h160q12.75 0 21.38 8.62Q590-412.75 590-400v220h150v-390L480-765 220-570v390Zm-60 0v-390q0-14.25 6.38-27 6.37-12.75 17.62-21l260-195q15.68-12 35.84-12Q500-825 516-813l260 195q11.25 8.25 17.63 21 6.37 12.75 6.37 27v390q0 24.75-17.62 42.37Q764.75-120 740-120H560q-12.75 0-21.37-8.63Q530-137.25 530-150v-220H430v220q0 12.75-8.62 21.37Q412.75-120 400-120H220q-24.75 0-42.37-17.63Q160-155.25 160-180Zm320-293Z"/></symbol><symbol id="i-group" viewBox="0 -960 960 960"><path d="M38-254q0-35 18-63.5t50-42.5q73-32 131.5-46T358-420q62 0 120 14t131 46q32 14 50.5 42.5T678-254v34q0 25-17.5 42.5T618-160H98q-25 0-42.5-17.5T38-220v-34Zm824 94H724q5-15 9.5-29.5T738-220v-34q0-63-29-101.5T622-420q69 8 130 22t99 34q33 19 52 47t19 63v34q0 25-17.5 42.5T862-160ZM250-523q-42-42-42-108t42-108q42-42 108-42t108 42q42 42 42 108t-42 108q-42 42-108 42t-108-42Zm426 0q-42 42-108 42-11 0-24.5-1.5T519-488q24-25 36.5-61.5T568-631q0-45-12.5-79.5T519-774q11-3 24.5-5t24.5-2q66 0 108 42t42 108q0 66-42 108ZM98-220h520v-34q0-16-9.5-31T585-306q-72-32-121-43t-106-11q-57 0-106.5 11T130-306q-14 6-23 21t-9 31v34Zm324.5-346.5Q448-592 448-631t-25.5-64.5Q397-721 358-721t-64.5 25.5Q268-670 268-631t25.5 64.5Q319-541 358-541t64.5-25.5ZM358-220Zm0-411Z"/></symbol><symbol id="i-groups" viewBox="0 -960 960 960"><path d="M30-240q-12.75 0-21.37-8.63Q0-257.25 0-270v-23q0-38.57 41.5-62.78Q83-380 150.38-380q12.16 0 23.39.5t22.23 2.15q-8 17.35-12 35.17-4 17.81-4 37.18v65H30Zm240 0q-12.75 0-21.37-8.63Q240-257.25 240-270v-35q0-32 17.5-58.5T307-410q32-20 76.5-30t96.5-10q53 0 97.5 10t76.5 30q32 20 49 46.5t17 58.5v35q0 12.75-8.62 21.37Q702.75-240 690-240H270Zm510 0v-65q0-19.86-3.5-37.43T765-377.27q11-1.73 22.17-2.23 11.17-.5 22.83-.5 67.5 0 108.75 23.77T960-293v23q0 12.75-8.62 21.37Q942.75-240 930-240H780Zm-480-60h360v-6q0-37-50.5-60.5T480-390q-79 0-129.5 23.5T300-305v5ZM149.57-410q-28.57 0-49.07-20.56Q80-451.13 80-480q0-29 20.56-49.5Q121.13-550 150-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T149.57-410Zm660 0q-28.57 0-49.07-20.56Q740-451.13 740-480q0-29 20.56-49.5Q781.13-550 810-550q29 0 49.5 20.5t20.5 49.93q0 28.57-20.5 49.07T809.57-410ZM480-480q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-600q0 50-34.5 85T480-480Zm.35-60Q506-540 523-557.35t17-43Q540-626 522.85-643t-42.5-17q-25.35 0-42.85 17.15t-17.5 42.5q0 25.35 17.35 42.85t43 17.5ZM480-300Zm0-300Z"/></symbol><symbol id="i-menu" viewBox="0 -960 960 960"><path d="M150-240q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm0-210q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h660q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></symbol><symbol id="i-more_horiz" viewBox="0 -960 960 960"><path d="M207.86-432Q188-432 174-446.14t-14-34Q160-500 174.14-514t34-14Q228-528 242-513.86t14 34Q256-460 241.86-446t-34 14Zm272 0Q460-432 446-446.14t-14-34Q432-500 446.14-514t34-14Q500-528 514-513.86t14 34Q528-460 513.86-446t-34 14Zm272 0Q732-432 718-446.14t-14-34Q704-500 718.14-514t34-14Q772-528 786-513.86t14 34Q800-460 785.86-446t-34 14Z"/></symbol><symbol id="i-search" viewBox="0 -960 960 960"><path d="M378-329q-108.16 0-183.08-75Q120-479 120-585t75-181q75-75 181.5-75t181 75Q632-691 632-584.85 632-542 618-502q-14 40-42 75l242 240q9 8.56 9 21.78T818-143q-9 9-22.22 9-13.22 0-21.78-9L533-384q-30 26-69.96 40.5Q423.08-329 378-329Zm-1-60q81.25 0 138.13-57.5Q572-504 572-585t-56.87-138.5Q458.25-781 377-781q-82.08 0-139.54 57.5Q180-666 180-585t57.46 138.5Q294.92-389 377-389Z"/></symbol><symbol id="i-sms" viewBox="0 -960 960 960"><path d="M240-240 131-131q-14 14-32.5 6.34Q80-132.31 80-152v-668q0-24 18-42t42-18h680q24 0 42 18t18 42v520q0 24-18 42t-42 18H240Zm-26-60h606v-520H140v600l74-80Zm-74 0v-520 520Zm194.5-234.5Q346-546 346-563t-11.5-28.5Q323-603 306-603t-28.5 11.5Q266-580 266-563t11.5 28.5Q289-523 306-523t28.5-11.5Zm177 0Q523-546 523-563t-11.5-28.5Q500-603 483-603t-28.5 11.5Q443-580 443-563t11.5 28.5Q466-523 483-523t28.5-11.5Zm170 0Q693-546 693-563t-11.5-28.5Q670-603 653-603t-28.5 11.5Q613-580 613-563t11.5 28.5Q636-523 653-523t28.5-11.5Z"/></symbol><symbol id="i-tune" viewBox="0 -960 960 960"><path d="M435.5-128.63Q427-137.25 427-150v-165q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v53h323q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H487v52q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM150-202q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h187q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Zm165.5-174.63Q307-385.25 307-398v-52H150q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h157v-54q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v166q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM457-450q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h353q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H457Zm144.5-173.63Q593-632.25 593-645v-165q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v52h157q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H653v53q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63ZM150-698q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h353q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32-8.63 8.5-21.38 8.5H150Z"/></symbol><symbol id="i-wand_stars" viewBox="0 -960 960 960"><path d="m654-454-91 147q-8 13-22.5 10T522-314l-33-133-306 305q-9 9-21 9t-21-9q-9-9-9-21t9-21l305-305-133-33q-14-4-17-18.5t10-22.5l147-92-12-172q-1-15 12.5-22t24.5 3l132 111 160-64q14-5 24 5t5 24l-65 160 111 132q10 11 3.5 24.5T827-441l-173-13ZM131-721q-5-5-5-11t5-11l46-46q5-5 11-5t11 5l45 45q5 5 5 11t-5 11l-46 46q-5 5-11 5t-11-5l-45-45Zm428 307 63-102 120 9-78-92 45-111-111 45-92-78 9 120-102 64 117 29 29 116Zm163 283-46-46q-5-5-4.5-11t5.5-11l45-45q5-5 11-5t11 5l46 46q5 5 4.5 11t-5.5 11l-45 45q-5 5-11 5t-11-5ZM578-579Z"/></symbol><symbol id="i-signal_cellular_alt" viewBox="0 -960 960 960"><path d="M214.5-174.58Q200-189.17 200-210v-140q0-20.83 14.62-35.42Q229.24-400 250.12-400q20.88 0 35.38 14.58Q300-370.83 300-350v140q0 20.83-14.62 35.42Q270.76-160 249.88-160q-20.88 0-35.38-14.58Zm250 0Q450-189.17 450-210v-340q0-20.83 14.62-35.42Q479.24-600 500.12-600q20.88 0 35.38 14.58Q550-570.83 550-550v340q0 20.83-14.62 35.42Q520.76-160 499.88-160q-20.88 0-35.38-14.58Zm250 0Q700-189.17 700-210v-540q0-20.83 14.62-35.42Q729.24-800 750.12-800q20.88 0 35.38 14.58Q800-770.83 800-750v540q0 20.83-14.62 35.42Q770.76-160 749.88-160q-20.88 0-35.38-14.58Z"/></symbol><symbol id="i-wifi" viewBox="0 -960 960 960"><path d="M417-154q-27-27-27-63t27-63q27-27 63-27t63 27q27 27 27 63t-27 63q-27 27-63 27t-63-27Zm209-378.5Q694-505 757-451q14 12 15 30.5T759-388q-14 14-32 13t-33-13q-53-44-106.5-63T480-470q-54 0-107.5 19T266-388q-15 12-33 13t-32-13q-14-14-13-32.5t15-30.5q63-54 131-81.5T480-560q78 0 146 27.5Zm95.5-219Q835-703 926-622q14 13 15.5 31.5T929-558q-14 14-33.5 13.5T861-558q-83-70-178-111t-203-41q-108 0-203 41T99-558q-15 13-34 13.5T32-558q-14-14-13-32.5T34-622q91-81 204.5-129.5T480-800q128 0 241.5 48.5Z"/></symbol><symbol id="i-battery_full" viewBox="0 -960 960 960"><path d="M310-80q-12.75 0-21.37-8.63Q280-97.25 280-110v-676q0-12.75 8.63-21.38Q297.25-816 310-816h90v-34q0-12.75 8.63-21.38Q417.25-880 430-880h100q12.75 0 21.38 8.62Q560-862.75 560-850v34h90q12.75 0 21.38 8.62Q680-798.75 680-786v676q0 12.75-8.62 21.37Q662.75-80 650-80H310Z"/></symbol></svg>
+<nav class="tabs" id="tabs">
+  <span class="brand">분양비서 어드민</span>
+  <button data-p="ux" class="on">문제점</button>
+  <button data-p="ana">현장 분석</button>
+  <button data-p="cmp">디자인 비교</button>
+  <button data-p="shots">현행 화면</button>
+  <button class="cp" id="bCopy">기록 복사</button>
+</nav>
+
+<section class="page on" id="p-ux">
+  <h1>UI/UX 문제점</h1>
+  <p class="sub">먼저 할 순서: 현장 상세 머리(1·2·3번이 한 번에 풀림) → 연동·분배 → 현장 목록 → 작업.<br>기능은 충실한데, 화면이 「기록 장부」처럼 나열만 하고 「일을 굴리는 도구」로는 안내하지 못해요. 12/15 현행 점검 기준.</p>
+  <div id="ux"></div>
+</section>
+
+<section class="page wide" id="p-cmp">
+  <div class="cx-bar">
+    <div class="cx-scr" id="cxScr">
+      <button data-s="C" class="on">현장 목록</button>
+      <button data-s="A">현장 상세</button>
+      <button data-s="B">연동·분배</button>
+      <button data-s="D">작업</button>
+    </div>
+    <div class="cx-mode" id="cxMode">
+      <button data-m="asis">현행</button>
+      <button data-m="new" class="on">시안</button>
+      <button data-m="both">나란히</button>
+    </div>
+    <span class="cx-hint">스페이스바로 현행 ↔ 시안 전환</span>
+    <a class="cx-open" id="cxOpen" href="03_%EC%8B%9C%EC%95%88/09_%ED%98%84%EC%9E%A5%20%EB%AA%A9%EB%A1%9D/index.html" target="_blank">시안 HTML 열기 <svg><use href="#i-chevron_right"/></svg></a>
+  </div>
+
+  <div class="cx-main">
+    <div class="cx-stage" id="cxStage"></div>
+    <aside class="cx-side" id="cxSide"></aside>
+  </div>
+</section>
+
+<template id="tpl-shell">
+  <div class="ad">
+    <nav class="ad-sb">
+      <div class="ad-brand"><span>분</span>분양비서</div>
+      <a><svg><use href="#i-search"/></svg>검색<kbd>⌘K</kbd></a>
+      <a><svg><use href="#i-notifications"/></svg>알림</a>
+      <div class="ad-gap"></div>
+      <a data-k="D"><svg><use href="#i-check"/></svg>작업</a>
+      <a><svg><use href="#i-wand_stars"/></svg>소재</a>
+      <a><svg><use href="#i-sms"/></svg>채널</a>
+      <small>운영</small>
+      <a data-k="A"><svg><use href="#i-bldg"/></svg>현장</a>
+      <a><svg><use href="#i-group"/></svg>리드</a>
+      <a><svg><use href="#i-signal_cellular_alt"/></svg>광고 성과</a>
+      <a><svg><use href="#i-groups"/></svg>광고주</a>
+      <a><svg><use href="#i-person"/></svg>MGM 자동 등록</a>
+      <small>자료</small>
+      <a><svg><use href="#i-description"/></svg>문서</a>
+      <a><svg><use href="#i-home"/></svg>웹사이트</a>
+      <a><svg><use href="#i-edit_note"/></svg>컨텐츠</a>
+      <small>사내</small>
+      <a><svg><use href="#i-calendar_month"/></svg>연차</a>
+      <small>관리</small>
+      <a><svg><use href="#i-tune"/></svg>설정</a>
+      <a><svg><use href="#i-shield"/></svg>시스템 기록</a>
+      <div class="ad-me"><span class="av">고</span><div><b>고범수</b><small>중간관리자</small></div></div>
+    </nav>
+    <main class="ad-main"></main>
+  </div>
+</template>
+
+<!-- A. 현장 상세 -->
+<template id="tpl-A">
+  <div class="crumb">현장 목록 <svg><use href="#i-chevron_right"/></svg> <b>센트나인 등촌</b></div>
+  <div class="hd">
+    <div>
+      <div class="hd-meta">b118 <span class="chip ok">운영중 <svg><use href="#i-keyboard_arrow_down"/></svg></span></div>
+      <h1 class="hd-t">센트나인 등촌</h1>
+      <div class="hd-sub"><a>김미희</a> · 서울</div>
+      <div class="stage"><span class="done">결제완료</span><i></i><span class="done">준비중</span><i></i><span class="on">운영중</span><i></i><span>종료</span></div>
+    </div>
+    <div class="hd-act"><button class="b-o"><svg><use href="#i-calendar_month"/></svg>이번 달 12/1 ~ 12/15</button><button class="b-o"><svg><use href="#i-description"/></svg>보고서 작성</button><button class="b-o"><svg><use href="#i-pencil"/></svg>수정</button><button class="b-i"><svg><use href="#i-more_horiz"/></svg></button></div>
+  </div>
+
+  <section class="todo" data-n="1">
+    <div class="todo-h">이 현장에서 할 일 <b>3</b></div>
+    <div class="todo-r"><i class="dot red"></i><div><b>종료일이 4일 지났어요</b><small>12/11 종료 · 잔여 광고비 33만</small></div><span class="who"><span class="av sm">?</span>마케터</span><button class="b-p">종료 처리</button><button class="b-o">이월</button></div>
+    <div class="todo-r" data-n="2"><i class="dot amber"></i><div><b>2회차 광고운영비 · 일 예산이 비어 있어요</b><small>11/25 추가 결제로 생긴 회차</small></div><span class="who"><span class="av sm">?</span>마케터 미지정</span><button class="b-p">채우기</button><button class="b-o">마케터 지정</button></div>
+    <div class="todo-r"><i class="dot amber"></i><div><b>유효 DB에서 「부재중」을 정하지 않았어요</b><small>메타 보고 기준</small></div><span class="who"><span class="av sm">?</span>마케터</span><button class="b-p">정하기</button></div>
+  </section>
+
+  <div class="kpi">
+    <div class="kc"><small>이번 달 리드</small><b>60</b><span>오늘 0 · 누적 226</span></div>
+    <div class="kc" data-n="3"><small>광고 CPL <svg class="info"><use href="#i-help"/></svg></small><b>13,165원</b><span>광고 리드 기준</span></div>
+    <div class="kc" data-n="4"><small>예산 소진 · 2회차</small><b>92%</b><div class="bar"><i style="width:92%"></i></div><span>367만 / 400만</span></div>
+    <div class="kc"><small>광고 기간</small><b class="red">종료 4일 지남</b><span>11/20 ~ 12/11</span></div>
+  </div>
+
+  <div class="tabs"><b>개요</b><span>광고 성과</span><span>리드 <em>60</em></span><span>연동·분배</span><span>소재</span><span>웹사이트</span><span>히스토리</span></div>
+
+  <div class="g2">
+    <div class="col">
+      <section class="card">
+        <div class="card-h"><h3>계약</h3><div class="seg"><button>1회차</button><button class="on">2회차</button></div><div class="sp"></div><button class="b-s">추가 결제</button><button class="b-s">일자 변경</button></div>
+        <dl class="fields">
+          <div><dt>광고 상품</dt><dd>EXPAND 베이직</dd></div><div><dt>매체</dt><dd>메타</dd></div><div><dt>계약자</dt><dd>민들레</dd></div><div><dt>입금일</dt><dd>11/20</dd></div>
+          <div><dt>결제금액</dt><dd>3,000,000원</dd></div><div class="empty"><dt>광고운영비</dt><dd>비어 있음</dd></div><div class="empty"><dt>일 예산</dt><dd>비어 있음</dd></div><div class="empty"><dt>소재 마감</dt><dd>비어 있음</dd></div>
+        </dl>
+        <div class="sum">회차 합 800만 · 운영비 합 400만 · 집행 367만</div>
+      </section>
+      <a class="row-link" data-n="5"><span>분배</span><b>김미희 단독 100%</b><em>연동·분배에서 보기 <svg><use href="#i-chevron_right"/></svg></em></a>
+    </div>
+    <div class="col">
+      <section class="card">
+        <div class="card-h"><h3>담당</h3></div>
+        <div class="own"><div><span class="av">이</span><div><small>영업</small><b>이선우</b></div></div><div class="none"><span class="av add">+</span><div><small>마케팅</small><b>지정하기</b></div></div><div class="none"><span class="av add">+</span><div><small>디자인</small><b>지정하기</b></div></div><div class="none"><span class="av add">+</span><div><small>영상</small><b>지정하기</b></div></div></div>
+      </section>
+      <section class="card">
+        <div class="card-h"><h3>최근 변경</h3><div class="sp"></div><a class="more">전체</a></div>
+        <ul class="log"><li><b>운영 상태 결제완료 → 운영중</b><small>11/25 14:41 · market1</small></li><li><b>회차 1 → 2</b><small>11/25 10:25 · dltjsdn282</small></li><li><b>매체 메타, 네이버 → 메타</b><small>11/25 10:25 · dltjsdn282</small></li></ul>
+      </section>
+    </div>
+  </div>
+</template>
+
+<!-- B. 연동·분배 -->
+<template id="tpl-B">
+  <div class="crumb">현장 목록 <svg><use href="#i-chevron_right"/></svg> <b>센트나인 등촌</b></div>
+  <div class="hd"><div><div class="hd-meta">b118 <span class="chip ok">운영중</span></div><h1 class="hd-t">센트나인 등촌</h1><div class="hd-sub"><a>김미희</a> · 서울</div></div><div class="hd-act"><button class="b-o">보고서 작성</button><button class="b-o">수정</button><button class="b-i"><svg><use href="#i-more_horiz"/></svg></button></div></div>
+  <div class="tabs"><span>개요</span><span>광고 성과</span><span>리드 <em>60</em></span><b>연동·분배</b><span>소재</span><span>웹사이트</span><span>히스토리</span></div>
+
+  <div class="flow-h"><h3>리드가 흐르는 길</h3><span class="chip warn">1곳 확인 필요</span></div>
+  <div class="flow2">
+    <div class="fc">
+      <div class="fc-h">들어오는 곳</div>
+      <div class="node ok" data-n="1"><div class="node-t"><b>메타 캠페인</b><button class="b-i sm"><svg><use href="#i-more_horiz"/></svg></button></div><small>261026TH_센트나인_등촌 · 켜짐</small><div class="pills" data-n="2"><span>광고비</span><span>리드 225</span></div></div>
+      <div class="node ok"><div class="node-t"><b>웹사이트</b><button class="b-i sm"><svg><use href="#i-more_horiz"/></svg></button></div><small>센트나인등촌.bybiseo.com</small><div class="pills"><span>리드 1</span></div></div>
+      <button class="node add"><svg><use href="#i-add"/></svg>구글 캠페인 연결 <span class="pills"><span>광고비만</span></span></button>
+    </div>
+    <div class="arr"><svg><use href="#i-chevron_right"/></svg></div>
+    <div class="fc mid"><div class="site"><small>b118</small><b>센트나인 등촌</b><span>이번 달 리드 60 · 누적 226</span></div></div>
+    <div class="arr"><svg><use href="#i-chevron_right"/></svg></div>
+    <div class="fc">
+      <div class="fc-h">리드 받는 광고주 · 분배</div>
+      <div class="node ok"><div class="node-t"><span class="av">김</span><b>김미희</b><span class="pct">100%</span></div><small>단독 · 이 현장 리드를 모두 받아요</small></div>
+      <button class="node add"><svg><use href="#i-add"/></svg>다른 광고주와 나누기</button>
+    </div>
+    <div class="arr"><svg><use href="#i-chevron_right"/></svg></div>
+    <div class="fc">
+      <div class="fc-h">메타로 보고 · 유효 DB</div>
+      <div class="node miss" data-n="3"><div class="node-t"><b>성사로 보고할 상태</b></div><div class="pills on"><span>가계약</span><span>방문 예약</span><span>정계약</span></div><div class="ask"><b>부재중</b>은 보고할까요?<div class="seg"><button>보고</button><button>안 함</button></div></div></div>
+    </div>
+  </div>
+
+  <div class="danger" data-n="4"><div><b>광고주 연결 끊기</b><small>담당자 배정과 유효 DB 설정이 지워지고 되돌릴 수 없어요</small></div><button class="b-d">연결 끊기…</button></div>
+</template>
+
+<!-- C. 현장 목록 -->
+<template id="tpl-C">
+  <div class="pg-h"><h1 class="hd-t">현장</h1><button class="b-p lg"><svg><use href="#i-add"/></svg>현장 등록</button></div>
+  <div class="tools"><div class="search"><svg><use href="#i-search"/></svg>현장명, 광고주, 현장번호</div><div class="chips"><button class="on">운영중 42</button><button>준비중 10</button><button>내 담당</button><button>전체</button><button class="dd">광고주 <svg><use href="#i-keyboard_arrow_down"/></svg></button><button class="dd">지역 <svg><use href="#i-keyboard_arrow_down"/></svg></button></div><div class="sp"></div><button class="b-o"><svg><use href="#i-calendar_month"/></svg>이번 달 12/1 ~ 12/15</button></div>
+  <div class="alert" data-n="1"><b>확인 필요 6곳</b><button>종료일 지남 2</button><button>운영비 빈칸 3</button><button>캠페인 연결 없음 1</button></div>
+  <div class="stat">42곳 · 이번 달 리드 2,668 · 광고비 1.4억 / 운영비 1.3억 (누적) · 평균 CPL 9,307원 (누적)</div>
+  <table class="tb">
+    <thead><tr><th>현장</th><th>상태</th><th data-n="2">할 일 · 광고 기간</th><th>예산 소진 (누적)</th><th class="r">리드 (이번 달)</th><th class="r">CPL (누적)</th><th data-n="3">담당</th></tr></thead>
+    <tbody>
+      <tr><td><small>b118</small><b>센트나인 등촌</b><em>김미희 · 서울</em></td><td><span class="chip ok">운영중</span></td><td><span class="task red">종료일 4일 지남 <u>종료 처리</u></span></td><td><div class="bar"><i style="width:92%"></i></div><em>92% · 367만 / 400만</em></td><td class="r"><b>60</b></td><td class="r">16,222원</td><td class="ppl">이선우 · 김미희 <i>+1</i></td></tr>
+      <tr><td><small>b151</small><b>엘리프 성성호수공원</b><em>현미 · 충남</em></td><td><span class="chip ok">운영중</span></td><td><span class="task red">종료일 2일 지남 <u>종료 처리</u></span></td><td><div class="bar"><i style="width:58%"></i></div><em>58% · 146만 / 250만</em></td><td class="r"><b>21</b></td><td class="r">60,664원</td><td class="ppl">김미희</td></tr>
+      <tr><td><small>b166</small><b>더라움 팬트하우스</b><em>김규리 · 서울</em></td><td><span class="chip ok">운영중</span></td><td><span class="task">운영비 · 일 예산 빈칸 <u>채우기</u></span></td><td><div class="bar"><i style="width:0%"></i></div><em>0% · 0 / 250만</em></td><td class="r"><b>0</b></td><td class="r">—</td><td class="ppl">고범수 · 이선우</td></tr>
+      <tr><td><small>b109</small><b>분양비서</b><em>고범준</em></td><td><span class="chip ok">운영중</span></td><td><span class="task">캠페인 연결 없음 <u>연결</u></span></td><td>—</td><td class="r"><b>17</b></td><td class="r">378원</td><td class="ppl">고범수</td></tr>
+      <tr><td><small>b154</small><b>송파 더 그리드</b><em>유은종 · 서울</em></td><td><span class="chip ok">운영중</span></td><td class="per">12/2 ~ 12/15 · <b>오늘 종료</b></td><td><div class="bar"><i style="width:94%"></i></div><em>94% · 140만 / 150만</em></td><td class="r"><b>280</b></td><td class="r">5,010원</td><td class="ppl">김미희 · 이선우 <i>+2</i></td></tr>
+      <tr><td><small>b124</small><b>화서역 호수공원 아너스빌</b><em>김현 워크스페이스 · 경기</em></td><td><span class="chip ok">운영중</span></td><td class="per">11/25 ~ 12/15 · <b>오늘 종료</b></td><td><div class="bar"><i style="width:96%"></i></div><em>96% · 289만 / 300만</em></td><td class="r"><b>89</b></td><td class="r">17,028원</td><td class="ppl">이선우</td></tr>
+      <tr><td><small>b135</small><b>GD메트로타워</b><em>조성환 · 서울</em></td><td><span class="chip ok">운영중</span></td><td class="per">11/17 ~ 12/15 · <b>오늘 종료</b></td><td><div class="bar"><i style="width:96%"></i></div><em>96% · 480만 / 500만</em></td><td class="r"><b>120</b></td><td class="r">20,967원</td><td class="ppl">이선우 · 고범수</td></tr>
+      <tr><td><small>b150</small><b>에코델타시티 중흥S클래스 리버시티</b><em>김수진 · 부산</em></td><td><span class="chip ok">운영중</span></td><td class="per">11/27 ~ 12/17 · D-2</td><td><div class="bar"><i style="width:88%"></i></div><em>88% · 132만 / 150만</em></td><td class="r"><b>19</b></td><td class="r">57,364원</td><td class="ppl">김미희</td></tr>
+      <tr><td><small>b132</small><b>여수 소제지구 중흥 S클래스 우미린</b><em>김지훈 워크스페이스 · 전남</em></td><td><span class="chip ok">운영중</span></td><td class="per">12/4 ~ 12/18 · D-3</td><td><div class="bar"><i style="width:55%"></i></div><em>55% · 411만 / 750만</em></td><td class="r"><b>50</b></td><td class="r">35,105원</td><td class="ppl">이선우 · 김미희</td></tr>
+    </tbody>
+  </table>
+</template>
+
+<!-- D. 작업 -->
+<template id="tpl-D">
+  <div class="pg-h"><h1 class="hd-t">작업</h1><button class="b-p lg"><svg><use href="#i-add"/></svg>작업 등록</button></div>
+  <div class="tools"><button class="b-i"><svg><use href="#i-chevron_left"/></svg></button><b class="month">2026년 12월</b><button class="b-i"><svg><use href="#i-chevron_right"/></svg></button><button class="b-o">오늘</button>
+    <div class="chips" data-n="1"><button class="on">내 작업</button><button>팀 전체</button><button class="dd">사람 <svg><use href="#i-keyboard_arrow_down"/></svg></button><span class="vr"></span><button class="red">지연 3</button><button>가져갈 작업 20</button></div>
+    <div class="sp"></div><div class="seg"><button class="on">캘린더</button><button>목록</button><button>보드</button></div></div>
+  <div class="jobs">
+    <div class="cal">
+      <div class="cal-h"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
+      <div class="cal-g" id="calG"></div>
+    </div>
+    <aside class="mine" data-n="2">
+      <div class="mine-h"><b>내 차례</b><em>4</em><small>12월 15일 (화)</small></div>
+      <div class="mi"><span class="tg">작업</span><div><b>엘리프 한신더휴 · 영상 1차</b><small>요청 김지운</small></div><span class="due">오늘</span></div>
+      <div class="mi" data-n="3"><span class="tg">작업</span><div><b>송파 더 그리드 · 이미지</b><small>요청 김지운</small></div><span class="due red">2일 지연</span></div>
+      <div class="mi"><span class="tg site">현장</span><div><b>센트나인 등촌 · 종료 처리</b><small>종료일 지남 · 잔여 33만</small></div><span class="due red">4일 지남</span></div>
+      <div class="mi"><span class="tg site">현장</span><div><b>더라움 팬트하우스 · 운영비 채우기</b><small>2회차 빈칸</small></div><span class="due">오늘</span></div>
+      <div class="mine-h sub"><b>가져갈 작업</b><em class="g">20</em><a>모두 보기</a></div>
+      <div class="mi"><span class="tg">작업</span><div><b>경기 광주 제일풍경채 포에듀 · 이미지</b><small>마감 12/16</small></div><button class="b-s">가져가기</button></div>
+      <div class="mi"><span class="tg">작업</span><div><b>광주 챔피언스시티 · 1차 영상</b><small>마감 12/7</small></div><button class="b-s">가져가기</button></div>
+    </aside>
+  </div>
+</template>
+
+<section class="page wide" id="p-shots"><h1>현행 캡처</h1><p class="sub">12/15 운영 화면 · 누르면 크게 보여요</p>
+  <div class="seg2" id="shotSeg"><button data-v="PC" class="on">PC</button><button data-v="폰">폰</button></div>
+  <div class="grid" id="shots"></div>
+</section>
+
+<section class="page wide" id="p-ana">
+  <h1>현장 목록 · 현장 상세 분석</h1>
+  <p class="sub">총관리자 계정으로 하나씩 눌러 보며, 무엇이 보이고 어디서 온 값인지 정리했어요. 시안의 바탕 자료예요.</p>
+  <div class="an-meta">
+    <span class="b ink">총관리자 admin2</span><span class="b">12/15 15시 기준</span><span class="b">PC 1440 × 900</span><span class="b green">읽기만 함 · 저장 · 등록 · 상태 메뉴 항목은 누르지 않음</span><span class="b">기본 예시 b118 + 케이스 현장 14곳</span><span class="b">리드 개인정보는 옮기지 않음</span>
+  </div>
+  <nav class="an-nav" id="anNav">
+    <button data-s="sum" class="on">요약</button>
+    <button data-s="list">현장 목록</button>
+    <button data-s="detail">현장 상세</button>
+    <button data-s="data">데이터 연결</button>
+    <button data-s="case">케이스</button>
+    <button data-s="scn">시나리오</button>
+    <button data-s="next">시안 방향</button>
+  </nav>
+
+<!-- ───────────── 요약 ───────────── -->
+<div class="an-sec on" data-s="sum">
+  <div class="an-kpi">
+    <div><span>현장 묶음 (API)</span><b>204</b><small>계약 있음 106 · 미등록 98</small></div>
+    <div><span>운영중 보기</span><b>42</b><small>운영중 39 · 소재변경 3</small></div>
+    <div><span>준비중 보기</span><b>12</b><small>결제완료 7 · 준비중 5</small></div>
+    <div><span>종료</span><b>52</b><small>「종료」 보기는 없음</small></div>
+    <div><span>운영중 평균 CPL</span><b>9,334원</b><small>b109 빼면 14,442원</small></div>
+  </div>
+
+  <h2>시안 전에 알아야 할 10가지</h2>
+  <p class="an-lead">화면이 보여 주는 값과 실제 상태가 어긋나는 곳부터 적었어요.</p>
+  <div class="an-box">
+    <div class="fd"><span class="n">1</span><h3>같은 이름에 다른 숫자 <span class="b red">데이터 불일치</span></h3>
+      <p>b118의 CPL이 화면마다 16,222 · 13,165 · 16,294 · 12,918 · 12,740원으로 보여요. 리드도 60 · 62 · 225 · 226건이 같이 보여요. 기간 · 누적 · 회차 · 광고 리드만 같은 기준이 이름 없이 섞여 있어요.</p>
+      <p class="to">→ 숫자마다 기준 꼬리표 하나 (기간 · 누적 · 이 회차), 같은 기준이면 어디서든 같은 값</p></div>
+    <div class="fd"><span class="n">2</span><h3>「2회차」 카드인데 금액은 전 회차 합 <span class="b red">데이터 불일치</span></h3>
+      <p>상세 머리 「2회차 · 결제 합 800만 · 집행 367만 · 앞으로 쓸 33만」은 1회차와 2회차를 더한 값이에요. 회차별로 보면 1회차는 34.5만이 남았고 2회차는 101% 써서 1.1만 넘었어요. 「잔여 33만 — 환불 · 이월 확인」 경고도 두 회차를 서로 뺀 값이에요.</p>
+      <p class="to">→ 머리는 「이 회차」 기준, 지난 회차 잔여는 따로 한 줄</p></div>
+    <div class="fd"><span class="n">3</span><h3>매체 열이 구글을 모름 <span class="b red">데이터 불일치</span></h3>
+      <p>목록 매체 열과 필터는 연결된 메타 캠페인 · 웹사이트만 봐요. 구글만 쓰는 b150 · b111 · b174는 「웹사이트」만 보이고, 매체 필터의 구글은 0곳이에요. 계약 매체와 광고비에는 구글이 있어요.</p>
+      <p class="to">→ 매체 = 계약 매체 ∪ 연결된 캠페인, 광고비가 있는 매체는 꼭 표시</p></div>
+    <div class="fd"><span class="n">4</span><h3>상태는 손으로만 바뀌고, 날짜 · 캠페인과 따로 놂 <span class="b amb">혼동</span></h3>
+      <p>종료일이 지났는데 운영중인 곳이 2곳(b118 · b151), 종료인데 캠페인이 켜진 곳이 5곳, 운영중인데 캠페인이 다 꺼진 곳이 6곳이에요. 목록에선 회색 「4일 경과」 글자로만 보여요.</p>
+      <p class="to">→ 「확인 필요」 묶음: 종료 지남 · 오늘 종료 · 예산 초과 · 상태와 캠페인 어긋남</p></div>
+    <div class="fd"><span class="n">5</span><h3>입력 실수가 그대로 화면에 <span class="b red">표시 오류</span></h3>
+      <p>결제금액 1원 · 2원(b141 · b158 · b140)이 그대로 쓰여, b141은 「43935400% 소진」으로 보여요. b102는 매체별 결제금액이 「메타 1원 · 구글 4,999,999원」이에요.</p>
+      <p class="to">→ 비정상 값은 숫자 대신 「금액 확인 필요」 배지</p></div>
+    <div class="fd"><span class="n">6</span><h3>기간 표기 버그 <span class="b red">표시 오류</span></h3>
+      <p>광고 성과 탭에 「D--4」가 보여요. 같은 탭의 광고 기간은 첫 회차 시작일부터(10/27 ~ 12/11), 머리는 이 회차(11/20 ~ 12/11)예요.</p>
+      <p class="to">→ 「4일 지남」 한 가지 표기, 기간은 이 회차 기준</p></div>
+    <div class="fd"><span class="n">7</span><h3>연장을 새 현장으로 만듦 <span class="b amb">흐름 끊김</span></h3>
+      <p>b144는 b118과 이름 · 광고주 · 기간이 같은 「2회차」 현장인데 캠페인 · 사이트가 없어요. 종료로 바뀌었고 「잔여 150만」 경고가 떠 있어요. 목록 · 상세 어디에도 「연장하기」가 없어요. 「추가 결제」 단추는 상세 개요 계약 카드에만 있어요.</p>
+      <p class="to">→ 종료 · 종료 임박 줄에 [연장하기], 같은 이름 현장이 있으면 등록 때 알려 주기</p></div>
+    <div class="fd"><span class="n">8</span><h3>미등록 묶음 98개가 섞임 <span class="b amb">혼동</span></h3>
+      <p>계약 없는 캠페인 묶음이 「전체」 보기에 95줄로 섞여, 합계를 「201곳 · 광고비 4.4억」으로 부풀려요. 이름도 화면마다 달라요. API는 「미등록」, 목록은 칩 없음, 상세는 「공유 캠페인」 칩이에요.</p>
+      <p class="to">→ 미등록은 별도 보기로 빼고, 합계에서 제외</p></div>
+    <div class="fd"><span class="n">9</span><h3>다른 메뉴로 가면 현장이 풀림 <span class="b amb">흐름 끊김</span></h3>
+      <p>상세에서 「보고서 작성」을 누르면 현장 선택 없이 /ad-report가 열려요. 「리드 목록에서 보기」는 전체 리드 3,098건, 「전체 현장에서 보기」(광고 성과)는 전체 현장을 보여 줘요. 소재만 현장을 그대로 데려가요.</p>
+      <p class="to">→ 다른 메뉴로 갈 때 현장 키를 넘기기</p></div>
+    <div class="fd"><span class="n">10</span><h3>검색이 지금 보기 안에서만 <span class="b amb">혼동</span></h3>
+      <p>운영중 보기에서 「랜시티」를 찾으면 2곳, 전체 보기에서는 6곳이 나와요. 다른 보기에 결과가 있다는 안내가 없어요. 종료 현장을 찾으려면 「전체」로 바꿔야 해요.</p>
+      <p class="to">→ 검색하면 보기와 상관없이 모든 상태에서 찾기 (시안 반영됨)</p></div>
+  </div>
+</div>
+
+<!-- ───────────── 현장 목록 ───────────── -->
+<div class="an-sec" data-s="list">
+  <h2>현장 목록 <code>/sites?period=month&amp;view=live</code></h2>
+  <p class="an-lead">처음 열 때 ledger · ad-status 두 API를 받아요. 표는 두 응답을 현장 키(project_group_key)로 합친 값이에요.</p>
+
+  <div class="cols">
+    <div class="an-box">
+      <h3>화면 구역</h3>
+      <div class="wf">
+        <div><i>1</i>제목 「현장」 · [현장 등록]</div>
+        <div class="r2"><div class="tall"><i>2</i>남은 집행액 · 분양비서</div><div class="tall"><i>2</i>남은 집행액 · 어슈어</div></div>
+        <div><i>3</i>검색 · 보기 칩 · 광고주 · 지역 · 기간</div>
+        <div><i>4</i>요약 줄 「42곳 · 이번 달 리드 · 광고비 / 운영비 · 평균 CPL」</div>
+        <div class="tall"><i>5</i>표 — 현장 · 상태 · 매체 · 광고 기간 · 예산 소진 · 리드 · CPL · 담당</div>
+      </div>
+    </div>
+    <div class="an-box">
+      <h3>처음 열 때 부르는 API</h3>
+      <div class="an-tw"><table class="t">
+        <tr><th>API</th><th>쓰는 곳</th></tr>
+        <tr><td><code>auth/me</code></td><td class="w">역할 확인 (admin2 → role admin)</td></tr>
+        <tr><td><code>project-groups/ledger</code></td><td class="w">현장 · 번호 · 광고주 · 지역 · 매체 · 회차 · 기간 · 담당 · 기간 리드. <span class="an-muted">date_from · date_to가 기간 선택을 따라감</span></td></tr>
+        <tr><td><code>ad-status</code></td><td class="w">상태 · 회사 · 광고비 · 운영비 · 남은 돈 · D값 · 누적 CPL · 남은 집행액 카드</td></tr>
+        <tr><td><code>people/faces</code></td><td class="w">담당 아바타 사진</td></tr>
+        <tr><td><code>jobs/badge</code> 외</td><td class="w">왼쪽 메뉴 숫자 · 알림 · 채팅</td></tr>
+      </table></div>
+      <p class="an-sub" style="margin:var(--sp-12) 0 0">URL에 남는 값: <code>view</code> (live · ready · mine · all) · <code>period</code> · <code>q</code>. 보기를 바꿔도 검색어는 그대로 남아요.</p>
+    </div>
+  </div>
+
+  <h2><span class="no">2</span> 남은 집행액 카드 <span class="b pur">총관리자만</span></h2>
+  <p class="an-lead">12/15 오전 중간관리자 캡처에는 없었어요. 회사별로 「아직 쓸 돈」과 속도를 보여 줘요.</p>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>요소</th><th>보이는 값 · 분양비서</th><th>보이는 값 · 어슈어</th><th>계산</th><th>메모</th></tr>
+    <tr><td>큰 숫자</td><td class="w">남은 집행액 50,815,144원 · 운영중 37곳</td><td class="w">66,470,370원 · 운영중 5곳</td><td class="w">운영중 · 소재변경 현장의 남은 돈 합</td><td class="w">분양비서는 운영비, 어슈어는 결제금액 기준이라 같은 자리에서 기준이 달라요</td></tr>
+    <tr><td>기준 · 집행</td><td class="w">운영비 1.3억 · 집행 7,824만 · 61% 소진</td><td class="w">결제금액 8,000만 · 집행 1,557만 · 19%</td><td class="w">분양비서: Σ 운영비 · Σ 누적 집행<br>어슈어: 결제금액이 있는 현장만 (a06 · a02 · a10)</td><td class="w">어슈어 a02는 누적 3,369만을 썼는데 카드 표에선 집행 0원이에요. a08 · a09는 결제금액이 없어 「모름」</td></tr>
+    <tr><td>속도</td><td class="w">하루 예정 337만 · ≈14일</td><td class="w">하루 61만 · ≈109일</td><td class="w">Σ 일 예산, 남은 돈 ÷ 하루 예정</td><td class="w">일 예산이 빈 현장은 빠져요</td></tr>
+    <tr><td>표시</td><td class="w">초과 1곳 −33만 · 모름 1 · 추정 1</td><td class="w">초과 1곳 −204만 · 모름 2</td><td class="w">남은 돈 &lt; 0 · 예산 없음 · 일부 추정</td><td class="w">어느 현장인지는 카드에서 안 보여요. 어슈어 초과는 a10 결제금액 1원 때문</td></tr>
+    <tr><td>시작 전</td><td class="w">준비중 12곳 운영비 2,250만 (시작 전)</td><td>—</td><td class="w">결제완료 + 준비중 운영비 합</td><td class="w">「준비중 12」에 결제완료 7곳이 들어 있어요</td></tr>
+    <tr><td>[현장별 보기]</td><td class="w">현장 · 광고주 · 종료 · 운영비 · 집행 · 남음 · 일예산 (남음 많은순)</td><td class="w">현장 · 종료 · 결제금액 · 집행 · 남음 · 일예산</td><td class="w">같은 데이터, 카드 아래로 펼침</td><td class="w">집행에 「추정」 표시가 붙기도 해요. 막대에 aria-label 「운영비 대비 집행」</td></tr>
+    <tr><td>불러오는 중</td><td class="w" colspan="2">숫자 자리 「—」 + 「광고 현황을 받는 중입니다 — 금액은 받은 뒤 채워집니다.」</td><td class="w">ad-status 응답 전</td><td class="w">표의 예산 · CPL도 같이 비어 있어요</td></tr>
+  </table></div></div>
+
+  <h2><span class="no">3</span> 검색 · 보기 · 필터</h2>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>요소</th><th>보이는 것</th><th>누르면</th><th>데이터</th><th>메모</th></tr>
+    <tr><td>검색</td><td class="w">「현장명, 광고주, 현장번호」</td><td class="w">입력하는 대로 걸러짐, URL <code>q</code></td><td class="w">name · site_no · 광고주 계정 이름</td><td class="w">지금 보기 안에서만 찾아요</td></tr>
+    <tr><td>보기 칩</td><td class="w">운영중 42 · 준비중 12 · 내 담당 · 전체</td><td class="w">URL <code>view</code>=live · ready · mine · all</td><td class="w">ad-status status</td><td class="w">「종료」 보기가 없어요. 총관리자의 「내 담당」은 0곳이라 빈 화면이에요</td></tr>
+    <tr><td>광고주</td><td class="w">드롭다운</td><td class="w">창: 검색 + 체크 + 현장 수 + 초기화</td><td class="w">workspace_name</td><td class="w">「○○ 워크스페이스」 같은 계정 이름이 그대로 보여요</td></tr>
+    <tr><td>지역</td><td class="w">드롭다운</td><td class="w">창: 체크 + 수, 「지역 미지정 10」 포함</td><td class="w">region</td><td class="w">운영중 42곳 중 10곳은 지역이 비어 있어요</td></tr>
+    <tr><td>기간</td><td class="w">「이번 달 12/1 ~ 12/15」</td><td class="w">오늘 · 어제 · 최근 7일 · 최근 30일 · 이번 달 · 지난달 · 전체 기간 + 달력 두 번 누르기</td><td class="w">ledger date_from · date_to, URL <code>period</code></td><td class="w">바뀌는 건 리드 열뿐이에요. 예산 · CPL은 「누적」으로 고정이에요</td></tr>
+  </table></div></div>
+
+  <h2><span class="no">4</span> 요약 줄</h2>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>보기</th><th>보이는 값</th><th>메모</th></tr>
+    <tr><td>운영중</td><td class="w">42곳 · 이번 달 리드 2,690 · 광고비 1.4억 / 운영비 1.3억 (누적) · 평균 CPL 9,334원 (누적)</td><td class="w">자사 광고 b109(리드 5,500 · CPL 378원)가 섞여 평균 CPL이 낮아져요. 빼면 14,442원이에요</td></tr>
+    <tr><td>전체</td><td class="w">201곳 · 리드 2,748 · 광고비 4.4억 / 운영비 2.8억 · 평균 CPL 11,355원</td><td class="w">미등록 묶음 95줄과 종료 현장까지 모두 더해요</td></tr>
+  </table></div></div>
+
+  <h2><span class="no">5</span> 표</h2>
+  <p class="an-lead">줄을 누르면 <code>/site?key=pg_…&amp;ws=…&amp;period=month</code>로 가요. 미등록 줄도 상세가 열려요.</p>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>열</th><th>보이는 값 (예)</th><th>데이터</th><th>누르면</th><th>메모</th></tr>
+    <tr><td>현장</td><td class="w">b118 · 센트나인 등촌 · 광고주 · 서울</td><td class="w">site_no · name · workspace_name · region</td><td class="w">줄 전체 → 상세</td><td class="w">연장(회차)은 안 보여요. 미등록 줄은 번호 「—」</td></tr>
+    <tr><td>상태</td><td class="w">칩 「운영중 ⌄」</td><td class="w">contract.ops_status (P1 결제완료 · P2 준비중 · P3 운영중 · P4 소재변경 · P5 종료)</td><td class="w">메뉴 5개, 고르면 바로 저장</td><td class="w">날짜 · 캠페인과 상관없는 수동 값이에요. 미등록 줄은 칩이 없어요</td></tr>
+    <tr><td>매체</td><td class="w">메타 / 웹사이트 (아이콘 + 글자)</td><td class="w">channels.facebook[] · channels.website[]</td><td>—</td><td class="w">구글 캠페인은 안 나와요. channels.google이 늘 비어 있어요</td></tr>
+    <tr><td>광고 기간</td><td class="w">11/20 ~ 12/11<br>2차 · 4일 경과</td><td class="w">이 회차 ad_start · ad_end · round_no · dleft</td><td class="w">정렬만</td><td class="w">「D-0」(오늘 종료)과 「D-37」이 같은 색이에요. 종료일이 없으면 「11/12 ~ —」</td></tr>
+    <tr><td>예산 소진 (누적)</td><td class="w">막대 + 「92% · 367만 / 400만」</td><td class="w">spend ÷ ad_budget (전 회차 합)</td><td>—</td><td class="w">100% 넘으면 빨간 막대(b101 105%). 직영은 「직영 · 누적 1,351만 · 리드 916」. 예산이 없으면 「—」</td></tr>
+    <tr><td>리드 (이번 달)</td><td class="num">60</td><td class="w">ledger 기간 리드</td><td class="w">정렬 · 범위</td><td class="w">기간 선택을 따라가는 유일한 열이에요</td></tr>
+    <tr><td>CPL (누적)</td><td class="num">16,222원</td><td class="w">ad-status cpl = 누적 광고비 ÷ 누적 리드</td><td class="w">정렬 · 범위</td><td class="w">상세 머리의 CPL(기간 · 광고 리드만)과 값이 달라요</td></tr>
+    <tr><td>담당</td><td class="w">아바타 겹침</td><td class="w">assignee_people 모든 역할 합침</td><td class="w">마우스를 올리면 이름(title)만</td><td class="w">영업 · 마케팅 · 디자인 구분이 없어요. 없으면 「담당자 미지정」 글자가 잘려요</td></tr>
+  </table></div></div>
+
+  <h4>열 제목 메뉴</h4>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>열</th><th>메뉴</th></tr>
+    <tr><td>현장</td><td class="w">정렬 · 이름순 · 현장번호 낮은순 · 현장번호 높은순</td></tr>
+    <tr><td>상태</td><td class="w">지금 보기에 있는 상태만 체크 (예: 소재변경 3 · 운영중 39) + 초기화</td></tr>
+    <tr><td>매체</td><td class="w">메타 39 · 구글 0 · 네이버 0 · 카카오 0 · 웹사이트 30 + 초기화</td></tr>
+    <tr><td>광고 기간</td><td class="w">종료 임박순 · 시작일순 (기본: 종료 임박순 ↑)</td></tr>
+    <tr><td>예산 소진</td><td class="w">소진율 높은순 · 50% 미만 · 90% 이상 · 100% 이상 · 직접 범위</td></tr>
+    <tr><td>리드</td><td class="w">리드 많은순 · 0건 · 100건 이상 · 직접 범위</td></tr>
+    <tr><td>CPL</td><td class="w">CPL 낮은순 · 2만원 이하 · 3만원 이상 · 직접 범위</td></tr>
+    <tr><td>담당</td><td class="w">이름 검색 + 체크 (사람별 현장 수)</td></tr>
+  </table></div></div>
+
+  <h4>빈 상태 · 정렬 규칙</h4>
+  <div class="an-box"><ul class="li">
+    <li>결과가 없으면: 「조건에 맞는 현장이 없습니다 / 필터 조건을 변경해 보세요 / [필터 초기화]」</li>
+    <li>전체 보기 기본 순서: 운영중 → 준비중 · 결제완료 사이에 미등록이 섞임 → 종료가 맨 끝</li>
+    <li>준비중 줄은 값이 어색해요: b140 「11/26 ~ — · 1차」 「0% · 0만 / 0만」, b111 「2차 · D-28」인데 소진 56%(지난 회차 돈)</li>
+    <li>마우스를 올려도 반응하는 칸이 없어요(담당 이름 title만)</li>
+  </ul></div>
+</div>
+
+<!-- ───────────── 현장 상세 ───────────── -->
+<div class="an-sec" data-s="detail">
+  <h2>현장 상세 <code>/site?key=pg_…&amp;ws=232&amp;period=month&amp;tab=…</code></h2>
+  <p class="an-lead">기본 예시는 b118 센트나인 등촌(운영중 · 2회차 · 종료일 4일 지남)이에요. 탭 주소: 개요(없음) · ads · leads · link · creative · summary · website · history</p>
+
+  <div class="cols">
+    <div class="an-box">
+      <h3>화면 구역</h3>
+      <div class="wf">
+        <div><i>1</i>← 현장 목록 · 이름 · b118 · [운영중 ⌄] · 광고주 · 지역</div>
+        <div><i>2</i>기간 [이번 달] · [보고서 작성] [수정] [⋯]</div>
+        <div class="r2"><div class="tall"><i>3</i>리드 카드 · CPL 카드</div><div class="tall"><i>3</i>회차 카드 (결제 합 · 운영비 · 집행 · 앞으로 쓸 돈 · 기간)</div></div>
+        <div><i>4</i>탭 8개 — 개요 · 광고 성과 · 리드 60 · 연동·분배 · 소재 · 정리본 · 웹사이트 · 히스토리</div>
+      </div>
+    </div>
+    <div class="an-box">
+      <h3>처음 열 때 부르는 API</h3>
+      <div class="an-tw"><table class="t">
+        <tr><th>API</th><th>쓰는 곳</th></tr>
+        <tr><td><code>project-groups/{key}/detail</code></td><td class="w">이름 · 계약 · 담당 · 링크(슬랙 · NAS) · 이미지 · 공유</td></tr>
+        <tr><td><code>ad-status/{key}</code></td><td class="w">회차 카드 · 광고 성과 탭 전체 (일별 · 월별 · 회차 · 매체별)</td></tr>
+        <tr><td><code>ledger</code> × 3</td><td class="w">리드 카드: 기간 · 오늘 · 전체 (workspace_id 붙음)</td></tr>
+        <tr><td><code>events?limit=10</code></td><td class="w">최근 변경 · 히스토리</td></tr>
+        <tr><td><code>estimates/products</code></td><td class="w">광고 상품 이름</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <h2><span class="no">1</span><span class="no">2</span> 머리</h2>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>요소</th><th>보이는 것</th><th>누르면</th><th>메모</th></tr>
+    <tr><td>← 현장 목록</td><td>링크</td><td><code>/sites</code></td><td class="w">—</td></tr>
+    <tr><td>상태 칩</td><td>「운영중 ⌄」</td><td class="w">목록과 같은 메뉴 5개, 고르면 바로 저장</td><td class="w">미등록 묶음은 「공유 캠페인」 칩으로 보여요</td></tr>
+    <tr><td>광고주</td><td>광고주 계정 이름</td><td><code>/advertiser?ws=232</code></td><td class="w">계약자명(client_name)과 다를 수 있어요. b118은 서로 달라요</td></tr>
+    <tr><td>기간</td><td>「이번 달 12/1 ~ 12/15」</td><td class="w">목록과 같은 기간 창</td><td class="w">리드 · CPL 카드만 바뀌어요. 이번 달 → 전체 기간: 리드 60 → 226, CPL 13,165 → 16,294원. 회차 카드는 그대로예요</td></tr>
+    <tr><td>보고서 작성</td><td>단추</td><td><code>/ad-report</code></td><td class="w">현장이 안 골라진 채 열려요 (주간 12/7 ~ 12/13)</td></tr>
+    <tr><td>수정</td><td>단추</td><td><code>/site-register?key=</code></td><td class="w">아래 「수정 폼」 참고</td></tr>
+    <tr><td>더 보기 ⋯</td><td>메뉴</td><td class="w">NAS 폴더 경로 복사 · 슬랙 채널 열기 · 보고서 작성</td><td class="w">경로 복사는 클립보드에 써요</td></tr>
+  </table></div></div>
+
+  <h2><span class="no">3</span> 숫자 카드</h2>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>카드</th><th>보이는 값 (b118)</th><th>계산</th><th>경우에 따라</th></tr>
+    <tr><td>리드</td><td class="w">이번 달 리드 60<br>오늘 0 · 누적 226</td><td class="w">ledger 기간 · 오늘 · 전체</td><td class="w">제목이 기간을 따라 「전체 기간 리드」로 바뀌어요</td></tr>
+    <tr><td>CPL</td><td class="w">광고 CPL 13,165원<br>+ 설명 「광고 리드 1건당 광고비 — 링크 · 직접 방문 · 내 페이지 등 기타 리드는 빼고 셉니다」</td><td class="w">기간 광고비 ÷ 기간 광고 리드</td><td class="w">리드가 0이면 이름이 「CPL · 리드당 광고비」로 바뀌어요 (b170 · b140 · b144). 직영 · 자사는 「—」</td></tr>
+    <tr class="hl"><td>회차</td><td class="w">2회차 · 결제 합 800만 · 운영비 400만 · 집행 광고비 367만 · 앞으로 쓸 광고비 33만 · 11/20 시작 · 12/11 종료 · 종료일 4일 경과</td><td class="w">금액은 1 + 2회차 합, 날짜는 2회차</td><td class="w">초과면 「초과 33만」(b101). 기간이 없으면 「— 시작 · — 종료 · 기간 미설정」(b109 · b170). 종료면 「종료」. 남은 기간은 「D-24」</td></tr>
+  </table></div>
+  <p class="an-sub" style="margin:var(--sp-12) 0 0">회차 표(ad-status rounds)로 나눠 보면: 1회차 500만 · 운영비 250만 · 집행 215만 · 남음 34.5만(86%) / 2회차 300만 · 운영비 150만 · 집행 151만 · 초과 1.1만(101%).</p></div>
+
+  <h2><span class="no">4</span> 탭</h2>
+
+  <div class="an-box">
+    <h3>개요 <span class="b">tab 없음</span></h3>
+    <div class="an-tw"><table class="t">
+      <tr><th>카드</th><th>보이는 것</th><th>단추</th><th>메모</th></tr>
+      <tr><td>계약</td><td class="w">광고 상품 · 매체 · 회차 · 계약자 · 결제금액(이 회차 300만) · 광고운영비 — · 일 예산 — · 입금일 · 소재 마감. 있으면 매체별 결제금액 · 대표번호</td><td class="w">[추가 결제] [일자 변경] [수정]</td><td class="w">종료 현장은 [일자 변경]이 없어요. 결제완료(b170)는 [수정]만. 미등록은 「공유 캠페인 현장 — 계약 · 현장넘버는 소유 광고주 현장에서 관리합니다.」</td></tr>
+      <tr><td>분배</td><td class="w">단독: 「광고주 · 단독 배정」<br>공유: 광고주별 % + 「누적 56건 · 합계 195건」</td><td class="w">[다른 광고주와 공유] 또는 [비율 변경]</td><td class="w">연동·분배 탭과 같은 카드가 두 곳에 있어요</td></tr>
+      <tr><td>담당</td><td class="w">영업 · 마케팅 · 디자인 · 영상 (있으면 랜딩 · 기타)</td><td>없음</td><td class="w">바꾸려면 수정 폼으로 가야 해요</td></tr>
+      <tr><td>최근 변경</td><td class="w">4건 (분류 · 바뀐 값 · 시각 · 계정 ID)</td><td class="w">[전체] → 히스토리 탭</td><td class="w">작성자가 이름이 아니라 로그인 ID로 보여요</td></tr>
+      <tr><td>NAS 폴더</td><td class="w">「확인됨 11/5」 · 경로</td><td>[경로 복사]</td><td class="w">종료되면 06_아카이브로 옮겨져요(b144). 미등록은 「NAS 폴더 미생성」</td></tr>
+    </table></div>
+    <h4>계약 카드에서 여는 창 (모두 취소로 닫음)</h4>
+    <div class="an-tw"><table class="t">
+      <tr><th>창</th><th>안내 문구</th><th>입력</th><th>메모</th></tr>
+      <tr><td>추가 결제 — 3회차</td><td class="w">「새 회차(3회차)로 등록됩니다. 광고운영비 · 일 예산은 마케터가 채웁니다.」</td><td class="w">매체* (메타 · 구글 · 네이버 · 카카오 · LMS · 기타, 지금 값으로 채움, 「유튜브는 구글로」) · 결제금액* · 시작* · 종료* · 입금일</td><td class="w">다 채워야 [등록]이 켜져요. 등록하면 상태가 결제완료로 돌아가요(히스토리로 확인)</td></tr>
+      <tr><td>일자 변경 — 2회차</td><td class="w">「종료일은 오늘 이후로만 … 지난 회차 소급은 중간관리자 이상이 수정 폼에서」</td><td class="w">시작 · 종료 · 매체</td><td class="w">이미 지난 종료일은 여기서 못 고쳐요</td></tr>
+      <tr><td>다른 광고주와 공유</td><td class="w">「1/3 누구와 나눌까요?」 · 「센트나인 등촌 에 다른 광고주 현장이 없습니다」</td><td class="w">다른 현장 찾기 검색</td><td class="w">누르면 연동·분배 탭으로 넘어가며 열려요. 같은 이름 현장이 없으면 [다음]이 꺼져 있어요</td></tr>
+    </table></div>
+  </div>
+
+  <div class="an-box">
+    <h3>광고 성과 <span class="b">tab=ads</span> <span class="b">새 API 없음 · ad-status/{key} 재사용</span></h3>
+    <div class="an-tw"><table class="t">
+      <tr><th>구역</th><th>보이는 것</th><th>누를 수 있는 것</th><th>메모</th></tr>
+      <tr class="hl"><td>예산 · 일정</td><td class="w">광고 10/27 ~ 12/11 · 「D--4」 · 일예산 86,957원 · 잔여 333,898원 · 오늘 지출 · 기간 경과 100% · 92% 소진 막대</td><td>—</td><td class="w">기간이 첫 회차 시작일부터예요. 「D--4」 표기 오류</td></tr>
+      <tr><td>경고</td><td class="w">「종료일이 지났는데 잔여 33만이 남았습니다 — 환불 · 이월 확인.」</td><td>—</td><td class="w">이 경고는 이 탭에만 있어요</td></tr>
+      <tr><td>회차</td><td class="w">2차 · 결제 300만 · 입금 11/20 · 운영비 — · 11/20 ~ 12/11</td><td>—</td><td class="w">머리 카드는 「운영비 400만」, 여기는 「—」</td></tr>
+      <tr><td>일별 성과</td><td class="w">날짜 · 광고비 · 일예산 대비 · 노출 · 클릭 · CTR · CPC · 광고 리드 · 기타 · CPL, 회차 합계, 요일별 평균</td><td class="w">[CSV] · 이 회차 / 최근 30일 / 전체 / 이번 달 · 일 / 주 · 표 / 차트 · 간단 / 상세</td><td class="w">이 탭만의 기간 단추가 머리 기간과 따로 움직여요</td></tr>
+      <tr><td>매체별 성과 (누적)</td><td class="w">메타 리드 225 · CPL 16,294원 · 현장 평균 대비 +0% / 기타 1</td><td>—</td><td class="w">—</td></tr>
+      <tr><td>월별</td><td class="w">월 · 광고비 · 리드 · CPL</td><td>—</td><td class="w">12월 CPL = 머리 「광고 CPL」</td></tr>
+      <tr><td>이동</td><td class="w">보고서 작성 · 전체 현장에서 보기</td><td class="w"><code>/ad-report</code> · <code>/ads?period=month</code></td><td class="w">둘 다 현장이 풀린 채로 열려요</td></tr>
+    </table></div>
+  </div>
+
+  <div class="an-box">
+    <h3>리드 <span class="b">tab=leads</span> <span class="b">campaign-leads/all</span></h3>
+    <div class="an-tw"><table class="t">
+      <tr><th>구역</th><th>보이는 것</th><th>누를 수 있는 것</th><th>메모</th></tr>
+      <tr><td>유입 경로</td><td class="w">이번 달 60 · 누적 226 / 매체별 (메타 60)</td><td>—</td><td class="w">—</td></tr>
+      <tr><td>최근 유입 리드</td><td class="w">유입 일시 · 이름 · 전화 · 매체 · 상태 · 담당자</td><td>—</td><td class="w">「담당자」 칸에 광고주 계정 이름이 보여요. 전화번호 형식이 섞여 있어요 (010- / +8210)</td></tr>
+      <tr><td>이동</td><td class="w">리드 목록에서 보기</td><td><code>/leads?period=month</code></td><td class="w">현장 필터 없이 전체 리드 3,098건이 열려요</td></tr>
+    </table></div>
+    <p class="an-sub" style="margin:var(--sp-12) 0 0">API는 totalCount 62를 주는데 탭 이름은 「리드 60」이에요. 리드 필드: status · interest_level · visit_count · memo_count · latest_memo · capi · utm. 보인 상태: 미지정 · 부재중 · 방문 예약 · 관심없음.</p>
+  </div>
+
+  <div class="an-box">
+    <h3>연동·분배 <span class="b">tab=link</span> <span class="b red">불만이 가장 많은 곳</span></h3>
+    <div class="an-tw"><table class="t">
+      <tr><th>카드</th><th>보이는 것</th><th>단추 · 메뉴</th><th>API</th></tr>
+      <tr><td>분배</td><td class="w">단독: 「광고주 · b118 · 단독 100%」<br>공유(b102): 「b125 + b141」 묶음, 광고주별 %, 캠페인 · 사이트별 「72 : 28 : 0」, 오늘 받은 리드</td><td class="w">[다른 광고주와 공유] / [비율 변경]</td><td class="w"><code>shares/site/{key}</code> · <code>campaign-workspace-shares/{id}</code></td></tr>
+      <tr><td>메타 캠페인</td><td class="w">캠페인 이름 · 켜짐/꺼짐 · 광고 계정 · 누적 리드 225. 공유면 「공유」 배지 · 「이 캠페인만 72 : 28 : 0」. 넘김 예약이면 「→ 다른 광고주 b166 · 12/15~」(b128)</td><td class="w">[캠페인 추가] · ⋯ 캠페인 세부 설정 · 캠페인 번호 복사 · 이 현장에서 빼기 · 다른 광고주에게 넘기기 · 연결 끊기</td><td class="w">ledger channels.facebook[]</td></tr>
+      <tr><td>웹사이트</td><td class="w">도메인 목록 · 누적 웹폼 리드 1. 공유면 「주인 · 28%」</td><td class="w">[사이트 추가] · ⋯ 사이트 열기 · 이 현장에서 빼기</td><td class="w"><code>/admin/sites</code></td></tr>
+      <tr><td>구글 캠페인</td><td class="w">「광고비 · 노출 · 클릭을 가져옵니다. 리드는 들어오지 않습니다.」 · 캠페인 이름 · ID · 「UTM 자동」</td><td class="w">[캠페인 추가]</td><td class="w"><code>google-campaigns</code> · <code>google-campaign-catalog</code></td></tr>
+      <tr><td>유효 DB</td><td class="w">「아래 상태로 바뀌는 리드를 메타에 유효 DB로 보냅니다.」 · 가계약 · 방문 예약 · 정계약 · 「미정: 부재중」. 메타 캠페인이 여럿이면 캠페인별로(b83 · b109)</td><td class="w">[바꾸기]</td><td class="w"><code>campaign-leads/statuses/used</code></td></tr>
+      <tr><td>현장 정보</td><td class="w">현장명 · 현장넘버 · 계약 정보 「어드민에서 등록」</td><td class="w">[변경] × 2 (그 자리에서 고침)</td><td class="w">detail · contract.source</td></tr>
+    </table></div>
+    <h4>여는 창 (모두 닫기로 닫음)</h4>
+    <div class="an-tw"><table class="t">
+      <tr><th>창</th><th>내용</th><th>메모</th></tr>
+      <tr><td>메타 캠페인 추가</td><td class="w">검색 + 캠페인 목록 (이름 · 켜짐 · 광고 계정 · 「○○ b157 · ○○ b161 연결됨」) · 각 [가져오기]</td><td class="w">공유 중인 캠페인은 [공유 중]이 꺼져 있고, 「같이 받으려면 b157 · b161 중 한 곳 연동·분배 탭 → [다른 광고주와 공유]로 추가」라는 안내가 붙어요. 다른 현장으로 가라는 뜻이에요</td></tr>
+      <tr><td>구글 캠페인 추가</td><td class="w">검색 + 목록 (이름 · ID · 「○○ 현장에도 연결됨」) · 각 [연결]</td><td class="w">한 캠페인을 여러 현장에 붙일 수 있어요 (파크로쉬 캠페인 → 3곳)</td></tr>
+      <tr><td>사이트 추가</td><td class="w">검색 + 「광고주 없음」 사이트 4개 · 각 [연결]</td><td class="w">다른 광고주에 붙은 사이트는 안 보여요</td></tr>
+      <tr><td>유효 DB로 보낼 상태</td><td class="w">「체크한 상태로 바뀌는 리드부터 보냅니다.」 상태별 체크 + 리드 수 (부재중 76 「미정」 · 가계약 0 · 관심없음 72 · 방문 예약 17 · 정계약 1) · [취소] [저장]</td><td class="w">「미정」이 무슨 뜻인지 창 안에서 설명이 없어요</td></tr>
+    </table></div>
+    <h4>경우별로 달라지는 모습</h4>
+    <ul class="li">
+      <li>광고주 미정(b170): 맨 위 배너 「광고주가 아직 정해지지 않았습니다 / 광고주를 지정해야 캠페인과 사이트를 연결할 수 있습니다.」 [광고주 지정]. 모든 카드에 추가 단추가 없어요.</li>
+      <li>메타 캠페인 없음(b111 · b144 · b150): 유효 DB가 「메타 캠페인을 연결하면 정할 수 있습니다.」로 바뀌어요.</li>
+      <li>미등록(윤슬자이): 현장넘버 「—」 · 「계약과 현장넘버는 소유 광고주 현장에서 정합니다.」</li>
+      <li>개발 메모: 공유 API는 항목 state를 "disconnected"로 주는데 connected=true라 화면엔 연결됨으로 보여요.</li>
+    </ul>
+  </div>
+
+  <div class="an-box">
+    <h3>소재 <span class="b">tab=creative</span> <span class="b">jobs · images · ad-insights</span></h3>
+    <div class="an-tw"><table class="t">
+      <tr><th>구역</th><th>보이는 것</th><th>누를 수 있는 것</th><th>메모</th></tr>
+      <tr><td>열린 작업</td><td class="w">「열린 작업 0 · 열린 작업 없음」</td><td class="w">[작업 등록] → 창: 제목 · 내용 · 담당(나) · 마감(+3일) · 우선순위(중) · 현장(채워짐) · 분류(디자인) · 단계 나누기(기획 · 이미지 · 영상 · 웹)</td><td class="w">「추가 결제」 해도 작업이 자동으로 안 생겨요(위키 불만)</td></tr>
+      <tr><td>제작 소재</td><td class="w">이미지 · 영상: 약속 — · 담당 미지정</td><td>—</td><td class="w">—</td></tr>
+      <tr><td>광고정보 이미지</td><td class="w">0/20장 · 「조감도, 평면도, 위치도 같은 자료입니다.」</td><td>[업로드]</td><td class="w">JPEG · PNG · WebP, 10MB 이하</td></tr>
+      <tr><td>제작 규격</td><td class="w">메타 1080 × 1350 · 1080 × 1920</td><td>—</td><td class="w">—</td></tr>
+      <tr><td>이 현장 소재</td><td class="w">소재 8개: 이름 · 매체 · 중지 · 리드 · CPL</td><td class="w">[전체 현장에서 보기] → <code>/creatives?sites=key</code></td><td class="w">캠페인은 켜짐인데 소재는 8개 다 중지예요. 소재 화면 합계는 「리드 62건 · 평균 CPL 12,740원」</td></tr>
+      <tr><td>광고 문구 · 스크립트</td><td class="w">「컨텐츠 작업대에 이 현장이 아직 없음(보드 현장명 기준 자동 연결)」</td><td>—</td><td class="w">이름이 다르면 연결이 안 돼요</td></tr>
+    </table></div>
+  </div>
+
+  <div class="cols">
+    <div class="an-box">
+      <h3>정리본 <span class="b">tab=summary</span> <span class="b">API 없음</span></h3>
+      <p>「정리본이 없습니다 / NAS · 슬랙 자료가 모이면 자동 생성됩니다」</p>
+      <p class="an-muted">위키에도 「정리본이 늘 비어 있다」는 말이 있어요.</p>
+    </div>
+    <div class="an-box">
+      <h3>웹사이트 <span class="b">tab=website</span> <span class="b">ga4/detail?days=14</span></h3>
+      <p>도메인 · [사이트 열기] · 최근 14일 방문 14 (일 평균 1 · 유효방문율 64.3%) · 최근 14일 리드 1 (GA4 폼 제출) · 전환율 7.1% · 체류 34초 · 일별 방문 / 리드 차트 · [전체 현장에서 보기] → <code>/websites?site=50</code></p>
+      <p class="an-muted">ⓘ 두 개는 누르면 설명 말풍선이 떠요. 기간은 14일로 고정이라 머리 기간을 따르지 않아요.</p>
+    </div>
+  </div>
+
+  <div class="an-box">
+    <h3>히스토리 <span class="b">tab=history</span> <span class="b">events</span></h3>
+    <p>메모 입력(0/500) + [등록](쓰면 켜짐) · 변경 10건 (분류 상태 · 계약 · 예산 / 「바뀌기 전 → 후」 / 시각 · 계정 ID) · [더 보기 (10/21)]</p>
+    <p class="an-muted">b118 11/25 10:25에 한 계정이 회차 1 → 2 · 상태 종료 → 결제완료 · 매체 · 시작일 · 종료일 · 입금일 · 결제금액 5,000,000 → 3,000,000을 한꺼번에 바꿨어요. 연장이 새 회차 추가가 아니라 계약 값 덮어쓰기로 남아요. 1회차 값은 회차 표에만 남아요.</p>
+  </div>
+
+  <h2>수정 폼 <code>/site-register?key=</code> <span class="b green">보기만 함</span></h2>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>구역</th><th>입력</th><th>메모</th></tr>
+    <tr><td>현장 정보</td><td class="w">회사(분양비서 · 어슈어) · 현장명* · 지역(17개 + 미지정) · 현장넘버</td><td class="w">「비우면 현재 넘버 유지」</td></tr>
+    <tr><td>광고주 · 결제</td><td class="w">광고주 · 결제금액 · 계약자명* · 현장 대표번호</td><td class="w">「캠페인 · 사이트가 붙은 현장은 광고주를 바꿀 수 없습니다 — 새 현장으로 등록해 주세요」</td></tr>
+    <tr><td>계약 정보</td><td class="w">「2차 회차」 · 광고 상품 · 소재 수량(이미지 · 영상 · 핵심 블록) · 형태(일반형 · 고급형, 꺼짐) · 매체 · 광고운영비 · 일 예산 · 일정(입금 · 소재 마감 · 광고 시작 · 종료) · 운영 상태(P1~P5) · 회차 숫자</td><td class="w">「광고운영비: 비우면 결제금액의 50%로 계산합니다」. 회차 숫자와 운영 상태를 손으로 바꿀 수 있어요</td></tr>
+    <tr><td>담당자</td><td class="w">이름 칩 + [선택]</td><td class="w">역할 이름이 안 보여요 (개요 카드는 영업 · 마케팅 · 디자인 · 영상으로 나뉨)</td></tr>
+    <tr><td>추가 정보 (접힘)</td><td class="w">핵심 타겟 · 핵심 메시지 · 랜딩 담당 · 기타 담당</td><td class="w">—</td></tr>
+    <tr><td>오른쪽 요약</td><td class="w">b118 · 이름 · 광고주 · 지역 · 결제금액 300만 · 광고운영비 — · 일 예산 — · 소재 마감 · 광고 기간 「11/20 ~ 12/11 · 22일」 · 매체 · 제작 소재 · [저장]</td><td class="w">여기 결제금액은 이 회차 값이에요(머리는 800만)</td></tr>
+  </table></div></div>
+
+  <h2>권한별 차이</h2>
+  <div class="an-box"><ul class="li">
+    <li>총관리자(admin2)에게만 보인 것: 현장 목록 「남은 집행액」 카드, 왼쪽 메뉴 「도구 비용」</li>
+    <li>중간관리자 이상: 지난 회차 날짜를 수정 폼에서 소급해 고칠 수 있어요(일자 변경 창 문구)</li>
+    <li>상태 바꾸기는 목록 칩 · 상세 칩 · 수정 폼, 세 곳에서 다 돼요</li>
+  </ul></div>
+</div>
+
+<!-- ───────────── 데이터 연결 ───────────── -->
+<div class="an-sec" data-s="data">
+  <h2>같은 이름, 다른 숫자 — b118 한 현장</h2>
+  <p class="an-lead">어느 숫자도 틀리진 않았어요. 그런데 기준이 이름에 안 드러나서, 광고주에게 무엇을 말해야 할지 헷갈려요.</p>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>개념</th><th>보이는 곳</th><th class="num">값</th><th>기준</th></tr>
+    <tr class="grp"><td colspan="4">리드</td></tr>
+    <tr><td>리드</td><td class="w">목록 「리드 (이번 달)」 · 상세 「이번 달 리드」 · 탭 「리드 60」 · 유입 경로</td><td class="num">60</td><td class="w">기간(이번 달) · 모든 경로</td></tr>
+    <tr><td></td><td class="w">리드 탭 API totalCount · 소재 화면 「리드 62건」</td><td class="num">62</td><td class="w">캠페인 기준 (2건 차이 이유는 화면에 없음)</td></tr>
+    <tr><td></td><td class="w">연동·분배 메타 캠페인 「누적 리드」 · 매체별 성과 메타</td><td class="num">225</td><td class="w">누적 · 메타만</td></tr>
+    <tr><td></td><td class="w">상세 「누적」 · 회차 표 109 + 117</td><td class="num">226</td><td class="w">누적 · 모든 경로 (메타 225 + 웹폼 1)</td></tr>
+    <tr class="grp"><td colspan="4">CPL</td></tr>
+    <tr><td>CPL</td><td class="w">목록 「CPL (누적)」</td><td class="num">16,222원</td><td class="w">누적 광고비 ÷ 누적 리드 226</td></tr>
+    <tr><td></td><td class="w">상세 머리 「광고 CPL」 (이번 달) · 월별 12월</td><td class="num">13,165원</td><td class="w">이번 달 광고비 ÷ 이번 달 광고 리드</td></tr>
+    <tr><td></td><td class="w">상세 머리 (전체 기간) · 매체별 성과 메타</td><td class="num">16,294원</td><td class="w">누적 광고비 ÷ 광고 리드 225 (기타 1 뺌)</td></tr>
+    <tr><td></td><td class="w">광고 성과 회차 합계</td><td class="num">12,918원</td><td class="w">2회차만</td></tr>
+    <tr><td></td><td class="w">소재 화면 평균</td><td class="num">12,740원</td><td class="w">이번 달 · 소재 합</td></tr>
+    <tr class="grp"><td colspan="4">금액</td></tr>
+    <tr><td>결제</td><td class="w">머리 「2회차 · 결제 합」</td><td class="num">800만</td><td class="w">1회차 500만 + 2회차 300만</td></tr>
+    <tr><td></td><td class="w">개요 「결제금액」 · 광고 성과 「결제」 · 수정 폼</td><td class="num">300만</td><td class="w">2회차만</td></tr>
+    <tr><td>운영비</td><td class="w">머리 「운영비」 · 목록 「/ 400만」</td><td class="num">400만</td><td class="w">결제 합의 50% (자동)</td></tr>
+    <tr><td></td><td class="w">개요 「광고운영비」 · 광고 성과 「운영비」</td><td class="num">—</td><td class="w">마케터가 직접 넣은 값 (없음)</td></tr>
+    <tr class="hl"><td>남은 돈</td><td class="w">머리 「앞으로 쓸 광고비」 · 광고 성과 「잔여」 · 경고</td><td class="num">33만</td><td class="w">1회차 남음 34.5만 − 2회차 초과 1.1만</td></tr>
+    <tr class="grp"><td colspan="4">기간</td></tr>
+    <tr><td>광고 기간</td><td class="w">목록 · 머리 · 회차</td><td class="num">11/20 ~ 12/11</td><td class="w">2회차</td></tr>
+    <tr class="hl"><td></td><td class="w">광고 성과 「예산 · 일정」</td><td class="num">10/27 ~ 12/11</td><td class="w">1회차 시작 ~ 2회차 끝</td></tr>
+    <tr><td>남은 날</td><td class="w">목록 「4일 경과」 · 머리 「종료일 4일 경과」 · 광고 성과 「D--4」</td><td class="num">−4</td><td class="w">dleft</td></tr>
+    <tr class="grp"><td colspan="4">기타</td></tr>
+    <tr><td>매체</td><td class="w">계약 매체(platforms) · 목록 매체 열(연결된 캠페인) · 광고비(by_channel)</td><td class="num">—</td><td class="w">세 곳이 따로예요. b174: 계약 「메타」, 연결 「웹사이트」, 실제 광고비는 구글 26만</td></tr>
+    <tr><td>광고주</td><td class="w">광고주(계정 이름) · 계약자(계약서 이름)</td><td class="num">—</td><td class="w">b118은 둘이 달라요. 검색 · 필터는 계정 이름 기준</td></tr>
+    <tr><td>담당</td><td class="w">목록 아바타(전부 합침) · 개요 역할별 · 리드 탭 「담당자」(= 광고주)</td><td class="num">—</td><td class="w">「담당」이 직원인지 광고주인지 화면마다 달라요</td></tr>
+  </table></div></div>
+
+  <h2>상태는 네 가지가 따로 움직여요</h2>
+  <div class="an-box">
+    <div class="flow"><span class="b">P1 결제완료</span><span class="ar">→</span><span class="b amb">P2 준비중</span><span class="ar">→</span><span class="b green">P3 운영중</span><span class="ar">⇄</span><span class="b blue">P4 소재변경</span><span class="ar">→</span><span class="b">P5 종료</span><span class="ar">→ 추가 결제 →</span><span class="b">P1 결제완료 · 회차 +1</span></div>
+    <div class="an-tw"><table class="t">
+      <tr><th>신호</th><th>누가 · 언제 바꾸나</th><th>예</th></tr>
+      <tr><td>운영 상태 (P1~P5)</td><td class="w">사람이 손으로. 히스토리로 보면 영업 계정이 추가 결제 때 「→ 결제완료」, 마케터 계정이 「→ 준비중 · 운영중 · 종료」로 바꿔요</td><td class="w">b118 11/25 종료 → 결제완료(영업) → 운영중(마케터)</td></tr>
+      <tr><td>날짜 (dleft)</td><td class="w">매일 저절로</td><td class="w">b118 · b151은 종료일이 지났는데 운영중</td></tr>
+      <tr><td>캠페인 켜짐 / 꺼짐</td><td class="w">메타에서</td><td class="w">종료인데 켜짐: b128 · b103 · b122 · b139 · b146 / 운영중인데 다 꺼짐: b151 · b109 · a02 · a08 · a09 · a10</td></tr>
+      <tr><td>종료 플래그 (ended)</td><td class="w">계약 값</td><td class="w">상태 「종료」와 따로 있어요</td></tr>
+    </table></div>
+    <p class="an-sub" style="margin:var(--sp-12) 0 0">시스템이 자동으로 바꾸는 건 NAS 경로 · 슬랙 방 · CRM 캠페인 연결뿐이었어요.</p>
+  </div>
+
+  <h2>API ↔ 화면</h2>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>API</th><th>화면</th><th>주요 필드</th></tr>
+    <tr><td><code>project-groups/ledger</code></td><td class="w">목록 표 · 상세 리드 카드</td><td class="w">project_group_key · site_no · name · workspace · region · status(ACTIVE/PAUSED) · channels{facebook · google(빈 값) · naver · kakao · website} · webform · leads_by_channel · lead_count · contract{round_no · ops_status · ad_start · ad_end · contract_amount · ad_budget(21곳만) · daily_budget(12곳만) · platforms · platform_amounts · client_name · source · creatives} · assignee_people{sales · marketing · design · video · landing · etc} · links{slack · nas · assets} · round_marks</td></tr>
+    <tr><td><code>ad-status</code></td><td class="w">남은 집행액 카드 · 예산 소진 · CPL · D값 · 상태</td><td class="w">status(미등록 · 종료 · 운영중 · 결제완료 · 준비중 · 소재변경) · company · registered · ad_start · ad_end · days · elapsed · dleft · contract_amount · ad_budget · daily_budget · transfer_in/out · spend · imp · clk · leads · latest_round_spend · month_leads · today_spend · remain · spend_ratio · cpl · last_spend_date · by_channel{META · Google · NAVER · KAKAO · LMS · MYPAGE · 기타} · share_fallback · kpi{month_spend · month_leads · running · future_spend · over_spend}</td></tr>
+    <tr><td><code>project-groups/{key}/detail</code></td><td class="w">상세 머리 · 개요</td><td class="w">site(workspace_locked · phone · target_text · message_text) · contract · assignees · events · links · images · share · snapshot_token</td></tr>
+    <tr><td><code>ad-status/{key}</code></td><td class="w">회차 카드 · 광고 성과 탭</td><td class="w">site(37개) · platforms · daily(by 매체) · monthly · rounds[]{round_no · status · paid_date · ad_start · ad_end · contract_amount · ops_base · ops · spend · spend_ratio · leads · remain} · rounds_outside · prestart</td></tr>
+    <tr><td><code>campaign-leads/all</code></td><td class="w">리드 탭</td><td class="w">리드 목록 (개인정보 · 상태 · 관심도 · 방문 · 메모 · CAPI · UTM)</td></tr>
+    <tr><td><code>shares/site/{key}</code> · <code>campaign-workspace-shares/{id}</code></td><td class="w">분배 카드 · 공유 창</td><td class="w">registered · can_start · site_role · share / mode · ratio_total · can_distribute · items[state]</td></tr>
+    <tr><td><code>google-campaigns</code> · <code>google-campaign-catalog</code></td><td class="w">구글 캠페인 카드 · 추가 창</td><td class="w">캠페인 이름 · ID · 연결된 현장</td></tr>
+    <tr><td><code>campaign-leads/statuses/used</code></td><td class="w">유효 DB 카드 · 창</td><td class="w">status_id · label · color · conversion_type · suggested · needs_review · lead_count · unclassified_count</td></tr>
+    <tr><td><code>jobs?site=</code> · <code>project-groups/{key}/images</code> · <code>ad-insights?campaign_id</code></td><td class="w">소재 탭</td><td class="w">열린 작업 · 광고정보 이미지 · 소재별 성과</td></tr>
+    <tr><td><code>sites/{id}/ga4/detail?days=14</code></td><td class="w">웹사이트 탭</td><td class="w">방문 · 리드 · 전환율 · 체류 · 일별</td></tr>
+    <tr><td><code>events?limit=10</code></td><td class="w">최근 변경 · 히스토리</td><td class="w">분류 · 필드 · 전 → 후 · 시각 · 계정</td></tr>
+  </table></div></div>
+
+  <h2>다른 메뉴로 갈 때</h2>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>출발</th><th>도착</th><th>현장 유지</th></tr>
+    <tr><td>머리 · 광고 성과 「보고서 작성」</td><td><code>/ad-report</code></td><td><span class="b red">풀림</span></td></tr>
+    <tr><td>리드 「리드 목록에서 보기」</td><td><code>/leads?period=month</code></td><td><span class="b red">풀림</span></td></tr>
+    <tr><td>광고 성과 「전체 현장에서 보기」</td><td><code>/ads?period=month</code></td><td><span class="b red">풀림</span></td></tr>
+    <tr><td>소재 「전체 현장에서 보기」</td><td><code>/creatives?sites=key</code></td><td><span class="b green">유지</span></td></tr>
+    <tr><td>웹사이트 「전체 현장에서 보기」</td><td><code>/websites?site=50</code></td><td><span class="b green">유지</span></td></tr>
+    <tr><td>머리 광고주</td><td><code>/advertiser?ws=232</code></td><td><span class="b">광고주 단위</span></td></tr>
+  </table></div></div>
+</div>
+
+<!-- ───────────── 케이스 ───────────── -->
+<div class="an-sec" data-s="case">
+  <h2>케이스 정리</h2>
+  <p class="an-lead">상태와 데이터 조건을 섞어 실제 현장으로 확인했어요. 시안은 이 줄들이 모두 자연스럽게 보여야 해요.</p>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>케이스</th><th>예시</th><th>목록에서</th><th>상세에서</th><th>문제</th><th>시안 대응</th></tr>
+    <tr class="grp"><td colspan="6">기간</td></tr>
+    <tr><td>정상 운영중</td><td>b145</td><td class="w">「12/3 ~ 12/30 · 1차 · D-15」, 막대 42%</td><td class="w">「D-15」, 경고 없음</td><td class="w">—</td><td class="w">기준 모양</td></tr>
+    <tr><td>오늘 종료</td><td>b124 · b154 · b135</td><td class="w">「D-0」, 다른 줄과 같은 회색</td><td class="w">「D-0」</td><td class="w">급한데 안 보여요</td><td class="w">빨간 「오늘 종료」 배지 + 확인 필요 묶음</td></tr>
+    <tr><td>종료 임박 (1~3일)</td><td>b150 D-2 · b132 D-3</td><td class="w">「D-2」</td><td class="w">「D-2」</td><td class="w">연장 여부를 미리 물어야 하는데 신호가 없어요</td><td class="w">「2일 남음」 배지, 연장하기 바로가기</td></tr>
+    <tr class="hl"><td>종료일 지남 + 운영중</td><td>b118 −4일 · b151 −2일</td><td class="w">「4일 경과」 회색</td><td class="w">「종료일 4일 경과」, 광고 성과에 「D--4」 · 잔여 경고</td><td class="w">상태 · 날짜가 어긋났는데 행동이 안 보여요. b151은 캠페인도 꺼짐</td><td class="w">확인 필요: 「종료일 지남 → 종료 처리 · 연장」</td></tr>
+    <tr><td>종료일 없음</td><td>b130 · b133 · a08 · a09 · a10</td><td class="w">「11/12 ~ —」</td><td class="w">「— 종료 · 기간 미설정」</td><td class="w">언제 끝날지 몰라 속도 계산이 안 돼요</td><td class="w">「종료일 없음」 빈 값 배지</td></tr>
+    <tr><td>시작 전</td><td>b170 (12/18 시작)</td><td class="w">준비중 보기에만</td><td class="w">「12/18 시작 · — 종료 · 기간 미설정」</td><td class="w">「N일 뒤 시작」이 안 보여요</td><td class="w">「3일 뒤 시작」</td></tr>
+    <tr class="grp"><td colspan="6">예산</td></tr>
+    <tr class="hl"><td>예산 초과</td><td>b101 105%</td><td class="w">빨간 막대 「105% · 657만 / 625만」</td><td class="w">「앞으로 쓸 광고비 · 초과 33만」</td><td class="w">카드엔 「초과 1곳」만 있고 어느 현장인지 몰라요</td><td class="w">확인 필요: 「예산 초과 33만」 + 현장 이름</td></tr>
+    <tr><td>회차는 초과, 합은 남음</td><td>b118</td><td class="w">「92%」</td><td class="w">「앞으로 쓸 33만」 · 경고 「잔여 33만 — 환불 · 이월」</td><td class="w">2회차는 101%인데 1회차 잔여에 가려져요</td><td class="w">이 회차 소진 + 지난 회차 잔여 따로</td></tr>
+    <tr class="hl"><td>금액 1원 · 2원</td><td>b141 · b158 · b140 · a10</td><td class="w">「43935400%」 · 「0% · 0만 / 0만」</td><td class="w">결제 합 「0만」, 「초과 44만」</td><td class="w">임시로 넣은 값이 그대로 계산돼요</td><td class="w">1만 원 미만이면 「금액 확인 필요」</td></tr>
+    <tr><td>매체별 금액 이상</td><td>b102</td><td>—</td><td class="w">「메타 1원 · 구글 4,999,999원」</td><td class="w">같은 문제</td><td class="w">같은 대응</td></tr>
+    <tr><td>예산 모름 (직영 · 어슈어)</td><td>a02 · a06 · a08 · a09</td><td class="w">「직영 · 누적 1,351만 · 리드 916」</td><td class="w">머리 「결제 합 —」인데 개요 「결제금액 50,000,000원」(a06)</td><td class="w">같은 현장에서 금액이 있다/없다로 갈려요</td><td class="w">직영은 「누적 집행」 한 가지로</td></tr>
+    <tr><td>자사 광고</td><td>b109 「분양비서」</td><td class="w">운영중 줄, 예산 「—」, CPL 378원</td><td class="w">「기간 미설정」 · 누적 리드 5,023</td><td class="w">평균 CPL을 9,334원으로 끌어내려요 (빼면 14,442원)</td><td class="w">「자사」 구분, 합계에서 빼기</td></tr>
+    <tr class="grp"><td colspan="6">회차 · 연장</td></tr>
+    <tr><td>2회차 이상</td><td>b102 3차 · b101 3차</td><td class="w">「3차 · D-19」</td><td class="w">머리 「3회차」, 금액은 전 회차 합</td><td class="w">연장 현장인지 목록에서 바로 안 보여요</td><td class="w">이름 옆 「연장 2차」 배지 (시안 반영됨)</td></tr>
+    <tr><td>회차가 아주 많음</td><td>b83 13회차</td><td class="w">종료 줄</td><td class="w">「13회차 · 결제 합 2,800만」 · 「광고 5/12 ~ 11/15」</td><td class="w">회차 표가 길어져요</td><td class="w">최근 3회차 + 펼치기</td></tr>
+    <tr class="hl"><td>연장인데 새 현장</td><td>b144 ↔ b118</td><td class="w">같은 이름 두 줄 (종료 / 운영중)</td><td class="w">b144: 연결 없음 · 「잔여 150만」 경고 · NAS 아카이브</td><td class="w">돈은 한쪽, 리드는 다른 쪽으로 나뉘어요</td><td class="w">등록할 때 「같은 이름 현장이 있어요 → 연장으로」</td></tr>
+    <tr><td>준비중인데 지난 회차 돈</td><td>b111</td><td class="w">「2차 · D-28」 · 56%</td><td class="w">「12/16 시작」인데 집행 253만</td><td class="w">시작 전 현장이 반쯤 쓴 것처럼 보여요</td><td class="w">시작 전엔 「이 회차 0%」</td></tr>
+    <tr class="grp"><td colspan="6">연결</td></tr>
+    <tr><td>광고주 미정</td><td>b170 · b171 · b173 · b168</td><td class="w">「광고주 미정」</td><td class="w">연동·분배 배너 「광고주를 지정해야 …」</td><td class="w">셋업 첫 단계에서 막혀요</td><td class="w">상세 머리에 「광고주 지정」 다음 할 일</td></tr>
+    <tr><td>구글만 · 메타 없음</td><td>b150 · b147 · b111</td><td class="w">매체 「웹사이트」만</td><td class="w">유효 DB 「메타 캠페인을 연결하면 …」</td><td class="w">구글 광고비가 매체에 안 나와요</td><td class="w">매체 = 계약 ∪ 연결 ∪ 광고비</td></tr>
+    <tr><td>계약 매체 ≠ 실제</td><td>b174</td><td class="w">「웹사이트」</td><td class="w">계약 메타, 광고비는 구글</td><td class="w">어느 쪽이 맞는지 몰라요</td><td class="w">어긋나면 「매체 확인」</td></tr>
+    <tr><td>종료인데 캠페인 켜짐</td><td>b128 · b103 · b122 · b139 · b146</td><td class="w">종료 줄</td><td class="w">「켜짐」, b128은 「→ 다른 광고주 b166 · 12/15~」</td><td class="w">돈이 계속 나갈 수 있어요. 넘김 예약은 정상일 수도</td><td class="w">「종료인데 켜짐」 확인 필요, 넘김 예약은 예외</td></tr>
+    <tr><td>운영중인데 캠페인 꺼짐</td><td>b151 · a02 · a08 · a09 · a10</td><td class="w">운영중 · 소재변경</td><td class="w">「꺼짐」</td><td class="w">광고가 안 나가는데 운영중으로 보여요</td><td class="w">「캠페인 꺼짐」 확인 필요</td></tr>
+    <tr><td>공유 캠페인</td><td>b102 ↔ b125 ↔ b141</td><td class="w">구분 없음</td><td class="w">분배 비율표 「72 : 28 : 0」, 「b125 + b141」</td><td class="w">한 현장 화면에서 다른 현장 비율까지 다뤄요</td><td class="w">「공유 3곳」 배지, 비율은 한 곳에서만</td></tr>
+    <tr class="grp"><td colspan="6">묶음 · 이름</td></tr>
+    <tr><td>미등록 묶음</td><td>윤슬자이 (누적 2,427)</td><td class="w">전체 보기에만, 상태 칩 없음</td><td class="w">「공유 캠페인」 칩 · 현장넘버 — · NAS 미생성</td><td class="w">이름이 셋, 합계를 부풀려요</td><td class="w">「미등록」 별도 보기</td></tr>
+    <tr><td>같은 이름 여러 개</td><td class="w">수원역 아너스빌 플라츠 4 · 평촌 롯데 캐슬 3 · 제일 풍경채 첨단3지구 3</td><td class="w">이름 같은 줄 여러 개</td><td>—</td><td class="w">띄어쓰기만 빼면 같은 이름이 40묶음이에요</td><td class="w">번호 · 회차 · 상태를 이름 옆에</td></tr>
+    <tr><td>담당 없음</td><td>b109 · b133 · b153</td><td class="w">「담당자 미지정」 잘림</td><td class="w">영업 · 마케팅 · 디자인 · 영상 모두 미지정</td><td class="w">누가 볼지 몰라요</td><td class="w">「담당 없음」 확인 필요</td></tr>
+    <tr><td>지역 없음</td><td>운영중 10곳</td><td class="w">지역 필터 「지역 미지정 10」</td><td class="w">지역 자리 비어 있음</td><td class="w">지역 필터로 못 찾아요</td><td class="w">빈 값 표시</td></tr>
+    <tr class="grp"><td colspan="6">화면 상태</td></tr>
+    <tr><td>불러오는 중</td><td>모든 현장</td><td class="w">「—」 + 「광고 현황을 받는 중입니다」</td><td class="w">회차 카드 비어 있음</td><td class="w">「—」가 「값 없음」과 같아 보여요</td><td class="w">스켈레톤으로 구분</td></tr>
+    <tr><td>결과 없음</td><td>총관리자 「내 담당」</td><td class="w">「조건에 맞는 현장이 없습니다」</td><td>—</td><td class="w">총관리자는 늘 0곳이에요</td><td class="w">역할에 따라 칩 숨기기</td></tr>
+  </table></div></div>
+</div>
+
+<!-- ───────────── 시나리오 ───────────── -->
+<div class="an-sec" data-s="scn">
+  <h2>일상 업무</h2>
+  <p class="an-lead">빨간 칸은 막히거나 헤매는 곳이에요. 경로는 12/15 화면을 실제로 눌러 본 순서예요.</p>
+
+  <div class="sc"><h3><span class="id">D1</span>아침 점검 — 오늘 손볼 현장 찾기 <span class="b blue">마케터</span><span class="b">매일</span></h3><dl>
+    <dt>목표</dt><dd>종료 · 초과 · 빈 값 현장을 5분 안에 골라내기</dd>
+    <dt>지금 경로</dt><dd><p class="steps">현장 목록 > 운영중 42 > 광고 기간 「종료 임박순」 > !줄마다 D값 · 막대 눈으로 훑기 > !상세 열기 > !광고 성과 탭에서 경고 확인</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>「D-0」과 「4일 경과」가 다른 줄과 같은 회색이에요</li><li>잔여 · 환불 경고는 상세 광고 성과 탭에만 있어요</li><li>캠페인 꺼짐 · 담당 없음 · 금액 이상은 목록에서 안 보여요</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">목록 맨 위 「확인 필요」 한 줄 (종료 지남 2 · 오늘 종료 3 · 초과 1 · 캠페인 꺼짐 6) → 누르면 해당 줄만</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">D2</span>예산 속도 관리 <span class="b pur">총관리자</span><span class="b">매일</span></h3><dl>
+    <dt>목표</dt><dd>회사별로 남은 돈이 며칠 버틸지, 어디가 넘쳤는지 보기</dd>
+    <dt>지금 경로</dt><dd><p class="steps">현장 목록 > 남은 집행액 카드 > 「초과 1곳 · 모름 1」 > ![현장별 보기] 펼치기 > !표에서 직접 찾기</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>「초과 1곳」을 눌러도 그 현장으로 가지 않아요</li><li>분양비서는 운영비, 어슈어는 결제금액 기준이에요</li><li>일 예산이 빈 현장은 속도 계산에서 빠져요</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">카드의 「초과 · 모름」 숫자를 필터 단추로. 기준 이름을 카드 제목에</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">D3</span>연장 받기 (추가 결제) <span class="b green">영업</span><span class="b">주 몇 번</span></h3><dl>
+    <dt>목표</dt><dd>광고주가 연장하면 같은 현장에 새 회차 넣기</dd>
+    <dt>지금 경로</dt><dd><p class="steps">현장 목록 > !「전체」로 바꾸기 (종료 보기 없음) > 검색 > 상세 > 개요 > 계약 카드 [추가 결제] > 매체 · 결제금액 · 시작 · 종료 · 입금일 > [등록]</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>목록 · 상세 머리 어디에도 「연장」이란 말이 없어요</li><li>그래서 [현장 등록]으로 새로 만드는 일이 생겨요 (b144)</li><li>등록하면 상태가 결제완료로 돌아가는데, 마케터에게 알림이 안 가고 작업도 안 생겨요</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">종료 · 종료 임박 줄에 [연장하기] → 시작 · 종료 · 금액만 묻는 창 하나. 등록 뒤 「마케터에게 알림 · 소재 작업 만들기」를 같이 고르게</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">D4</span>새 현장 셋업 (결제완료 → 운영중) <span class="b blue">마케터</span><span class="b">주 몇 번</span></h3><dl>
+    <dt>목표</dt><dd>등록된 현장에 광고주 · 캠페인 · 사이트 · 유효 DB를 붙여 운영 시작</dd>
+    <dt>지금 경로</dt><dd><p class="steps">준비중 12 > 상세 > 연동·분배 > !광고주 미정이면 [광고주 지정] > 메타 [캠페인 추가] > [가져오기] > [사이트 추가] > 유효 DB [바꾸기] > 수정 폼에서 운영비 · 일 예산 > 상태 칩 「운영중」</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>무엇이 끝났고 무엇이 남았는지 한눈에 안 보여요</li><li>운영비 · 일 예산은 탭이 아니라 수정 폼에 있어요</li><li>상태는 따로 손으로 바꿔야 해요</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">상세 머리에 셋업 단계 띠 (광고주 ✓ · 캠페인 ✓ · 사이트 · 유효 DB · 예산) → 다 차면 [운영 시작]</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">D5</span>광고주 전화 「요즘 리드 몇 개예요?」 <span class="b green">영업</span><span class="b">매일</span></h3><dl>
+    <dt>목표</dt><dd>이번 회차 리드 · CPL을 바로 말하기</dd>
+    <dt>지금 경로</dt><dd><p class="steps">검색 > 상세 > !머리 「이번 달 리드 60 · 누적 226」 > !「광고 CPL 13,165원」 > !목록에선 16,222원</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>「이번 회차」 리드는 광고 성과 탭 회차 합계에만 있어요 (117건)</li><li>CPL이 다섯 가지라 말이 달라져요</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">머리 숫자는 「이 회차」를 기본으로, 꼬리표로 기준 표시. 기간을 바꾸면 모든 카드가 같이 바뀜</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">D6</span>주간 보고서 보내기 <span class="b blue">마케터</span><span class="b">매주</span></h3><dl>
+    <dt>목표</dt><dd>이 현장 보고서를 만들어 광고주에게 보내기</dd>
+    <dt>지금 경로</dt><dd><p class="steps">상세 > [보고서 작성] > !/ad-report에서 현장 다시 고르기 > 기간 고르기 > 인쇄 · PDF</p></dd>
+    <dt>막히는 곳</dt><dd>상세에서 왔는데 현장이 안 골라져 있어요</dd>
+    <dt>시안 대응</dt><dd class="fix">보고서 · 리드 · 광고 성과로 갈 때 현장 키와 기간을 같이 넘기기</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">D7</span>이 현장 리드 상태 확인 <span class="b green">영업</span><span class="b">매일</span></h3><dl>
+    <dt>목표</dt><dd>부재중 · 방문 예약 리드를 골라 연락하기</dd>
+    <dt>지금 경로</dt><dd><p class="steps">상세 > 리드 탭 (최근 유입만) > [리드 목록에서 보기] > !전체 3,098건 > !현장 필터 다시 걸기</p></dd>
+    <dt>막히는 곳</dt><dd>탭에선 상태로 거를 수 없고, 리드 메뉴로 가면 현장이 풀려요</dd>
+    <dt>시안 대응</dt><dd class="fix">리드 탭에 상태 칩 필터, 「전체 보기」는 현장 필터를 건 채로</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">D8</span>종료 처리 <span class="b blue">마케터</span><span class="b">주 몇 번</span></h3><dl>
+    <dt>목표</dt><dd>끝난 현장을 닫고 남은 돈 정리</dd>
+    <dt>지금 경로</dt><dd><p class="steps">목록 상태 칩 > 「종료」 > !메타에서 캠페인 따로 끄기 > !잔여는 광고 성과 탭 경고로만 확인</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>상태만 바뀌고 캠페인은 켜진 채로 남아요 (b128 등 5곳)</li><li>환불인지 이월인지 적을 곳이 없어요</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">종료 창에 「캠페인 끄기 확인 · 잔여 N만 → 환불 / 다음 회차로」 한 번에, 되돌리기 제공</dd></dl></div>
+
+  <h2>엣지 케이스</h2>
+
+  <div class="sc"><h3><span class="id">E1</span>종료일이 지났는데 운영중 <span class="b red">b118 · b151</span></h3><dl>
+    <dt>상황</dt><dd>종료일 4일 지남, 상태는 운영중, 캠페인 켜짐(b118) 또는 꺼짐(b151), 잔여 33만 · 104만</dd>
+    <dt>지금</dt><dd>목록 「4일 경과」 회색 → 상세 「종료일 4일 경과」 → 광고 성과 「D--4」 · 경고. 일자 변경 창은 「종료일은 오늘 이후로만」이라 기록을 바로잡을 수 없어요</dd>
+    <dt>시안 대응</dt><dd class="fix">확인 필요 1순위. 줄에서 바로 [종료 처리] · [연장하기] 둘 중 하나</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E2</span>예산을 넘겨 씀 <span class="b red">b101</span></h3><dl>
+    <dt>상황</dt><dd>3회차 운영 중 105% 소진, 초과 33만, 아직 24일 남음</dd>
+    <dt>지금</dt><dd>목록 빨간 막대 · 카드 「초과 1곳」 · 머리 「초과 33만」. 일 예산을 줄이려면 수정 폼으로 가야 해요</dd>
+    <dt>시안 대응</dt><dd class="fix">「초과」 배지 + 「남은 24일 · 하루 0원」 경고, 일 예산 바로 고치기</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E3</span>결제금액에 1원을 넣어 둠 <span class="b red">b141 · b140 · b158 · a10</span></h3><dl>
+    <dt>상황</dt><dd>금액이 정해지기 전에 1원 · 2원을 넣었어요</dd>
+    <dt>지금</dt><dd>「43935400% 소진」, 카드 「초과 −204만」(a10), 머리 「결제 합 0만」</dd>
+    <dt>시안 대응</dt><dd class="fix">1만 원 미만이면 숫자 대신 「금액 확인 필요」, 계산에서 빼기. 등록 폼에서 「금액 미정」 체크를 따로 두기</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E4</span>연장을 새 현장으로 등록함 <span class="b red">b144 ↔ b118</span></h3><dl>
+    <dt>상황</dt><dd>같은 이름 · 광고주 · 기간의 「2회차」 현장이 하나 더 생겼고, 캠페인은 원래 현장(b118)에 남았어요</dd>
+    <dt>지금</dt><dd>b144는 리드 0 · 연결 없음 · 「잔여 150만」 경고 → 종료로 바꾸고 아카이브. 결제 300만이 두 현장에 겹쳐 잡혀요</dd>
+    <dt>시안 대응</dt><dd class="fix">현장 등록에서 같은 이름을 치면 「b118이 있어요 → 연장으로 넣기」. 이미 생긴 중복은 「합치기」 요청</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E5</span>공유 캠페인 비율 바꾸기 <span class="b amb">b102 · b125 · b141</span></h3><dl>
+    <dt>상황</dt><dd>한 캠페인을 두 광고주가 72 : 28로 나누고, 랜딩 캠페인은 100 : 0이에요</dd>
+    <dt>지금</dt><dd>분배 카드가 개요 · 연동·분배 두 곳에 있고, 세 현장 어디서 고쳐도 같은 표가 보여요. 메타 캠페인 추가 창은 「다른 현장 연동·분배 탭 → [다른 광고주와 공유]로」라며 다른 현장으로 보내요</dd>
+    <dt>시안 대응</dt><dd class="fix">「공유 묶음」을 하나의 화면 (현장 · 비율 · 캠페인별 예외)으로, 개요엔 요약 한 줄만</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E6</span>캠페인을 다른 광고주에게 넘김 <span class="b amb">b128 → b166</span></h3><dl>
+    <dt>상황</dt><dd>종료된 현장의 캠페인이 12/15부터 다른 광고주 현장으로 넘어가요</dd>
+    <dt>지금</dt><dd>b128 연동·분배에 「→ b166 · 12/15~」 한 줄. 목록에선 「종료인데 켜짐」과 구분이 안 돼요</dd>
+    <dt>시안 대응</dt><dd class="fix">「넘김 예약」 배지. 확인 필요 규칙에서 빼기</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E7</span>광고주가 정해지지 않은 결제완료 <span class="b amb">b170</span></h3><dl>
+    <dt>상황</dt><dd>결제 500만, 12/18 시작, 광고주 계정이 아직 없어요</dd>
+    <dt>지금</dt><dd>머리 「광고주 미정」, 연동·분배는 배너 하나만 있고 다른 건 다 막혀요. 개요엔 [수정]만 있어요</dd>
+    <dt>시안 대응</dt><dd class="fix">셋업 단계 띠 첫 칸 「광고주 지정」, 시작일까지 남은 날 표시</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E8</span>구글만 쓰는 현장 <span class="b amb">b150 · b147 · b111</span></h3><dl>
+    <dt>상황</dt><dd>계약 매체 구글, 메타 캠페인 없음, 리드는 웹폼으로 들어와요</dd>
+    <dt>지금</dt><dd>목록 매체 「웹사이트」만, 매체 필터 구글 0곳, 유효 DB 「메타 캠페인을 연결하면 …」</dd>
+    <dt>시안 대응</dt><dd class="fix">매체에 구글 표시, 유효 DB 카드는 「메타 없음 · 해당 없음」으로 접기</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E9</span>직영(어슈어) 현장 <span class="b amb">a06 · a02 · a08 · a09 · a10</span></h3><dl>
+    <dt>상황</dt><dd>운영비 개념 없이 결제금액(또는 없음)과 누적 집행만 있어요</dd>
+    <dt>지금</dt><dd>목록 「직영 · 누적 1,351만 · 리드 916」, 머리 「결제 합 —」, 개요 「결제금액 50,000,000원」(a06). 소재변경 3곳이 모두 어슈어이고 캠페인은 꺼져 있어요</dd>
+    <dt>시안 대응</dt><dd class="fix">회사 배지(어슈어)와 「직영」 예산 표시 한 가지. 결제금액이 있으면 그걸 기준으로</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E10</span>자사 광고 · 담당 없음 <span class="b amb">b109</span></h3><dl>
+    <dt>상황</dt><dd>분양비서 자체 광고. 기간 · 예산 · 담당 없음, 누적 리드 5,023</dd>
+    <dt>지금</dt><dd>운영중 42곳에 섞여 평균 CPL을 9,334원으로 낮춰요 (빼면 14,442원)</dd>
+    <dt>시안 대응</dt><dd class="fix">「자사」 구분. 합계 · 평균에서 빼고, 목록에서 접어 두기</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E11</span>검색했는데 없다고 나옴 <span class="b amb">「랜시티」</span></h3><dl>
+    <dt>상황</dt><dd>운영중 보기에서 찾으면 2곳만 나와요 (전체 6곳)</dd>
+    <dt>지금</dt><dd>다른 보기에 있다는 말이 없어요. 검색어는 보기를 바꿔도 남아요</dd>
+    <dt>시안 대응</dt><dd class="fix">검색하면 모든 상태에서 찾기 + 결과에 상태 칩 (시안 반영됨)</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E12</span>미등록 묶음을 열었음 <span class="b amb">윤슬자이</span></h3><dl>
+    <dt>상황</dt><dd>계약 없는 캠페인 묶음. 누적 리드 2,427, 캠페인 꺼짐</dd>
+    <dt>지금</dt><dd>상세 칩은 「공유 캠페인」, 현장넘버 「—」, NAS 미생성. 개요는 「계약 · 현장넘버는 소유 광고주 현장에서 관리」라는데 어느 현장인지 링크가 없어요</dd>
+    <dt>시안 대응</dt><dd class="fix">「미등록」 보기로 분리, 상세엔 [현장으로 등록] 또는 [기존 현장에 붙이기] 하나만</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E13</span>같은 이름 현장이 여러 개 <span class="b amb">아너스빌 플라츠 4 · 첨단3지구 3</span></h3><dl>
+    <dt>상황</dt><dd>띄어쓰기만 빼면 같은 이름이 40묶음이에요 (등록 + 미등록)</dd>
+    <dt>지금</dt><dd>목록에선 번호 · 광고주 · 지역으로만 구분돼요. 미등록은 번호도 없어요</dd>
+    <dt>시안 대응</dt><dd class="fix">이름 옆에 회차 · 상태 · 광고주를 한 줄로, 검색 결과에서 같은 이름은 묶어 보여 주기</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E14</span>지난 회차 날짜를 고쳐야 함 <span class="b amb">권한</span></h3><dl>
+    <dt>상황</dt><dd>종료일을 잘못 넣어 이미 지났어요</dd>
+    <dt>지금</dt><dd>일자 변경 창은 오늘 이후만 돼요. 중간관리자 이상이 수정 폼에서 소급해요. 그런데 수정 폼은 「이 회차」 값만 보여요</dd>
+    <dt>시안 대응</dt><dd class="fix">회차 표에서 회차별 [고치기], 권한이 없으면 「관리자에게 요청」</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">E15</span>데이터가 늦게 옴 <span class="b">모든 현장</span></h3><dl>
+    <dt>상황</dt><dd>ad-status 응답이 오기 전</dd>
+    <dt>지금</dt><dd>카드 · 예산 · CPL 자리에 「—」. 「값 없음」과 같은 모양이에요</dd>
+    <dt>시안 대응</dt><dd class="fix">불러오는 중은 스켈레톤, 「—」는 진짜 빈 값에만</dd></dl></div>
+</div>
+
+<!-- ───────────── 계약 관련 상태 (12/17) ───────────── -->
+<div class="an-sec" data-s="contract">
+  <h2>계약 관련 상태 · 시나리오</h2>
+  <p class="an-lead">12/17 실제 어드민(현장 108곳 · 「연동·분배」 · 현장 기록)에서 확인했어요. 숫자는 12/17 기준이에요. 공유 방식과 「현장」 층은 해설서 12/18 기준으로 고쳤어요.</p>
+  <div class="an-box"><div class="an-tw"><table class="t">
+    <tr><th>구분</th><th>상태 · 표시</th><th>뜻</th><th>12/17</th><th>시안 09</th></tr>
+    <tr class="grp"><td colspan="5">진행 상태 — 한 현장에 하나</td></tr>
+    <tr><td>진행</td><td>결제완료 (P1)</td><td class="w">돈을 냈고 준비 전. 실제 화면은 「준비중」으로 보여 줌</td><td>0</td><td class="w">보기 칩 「결제완료」</td></tr>
+    <tr><td>진행</td><td>준비중</td><td class="w">소재 · 랜딩 · 광고 연결 중</td><td>11</td><td class="w">예산 소진 「시작 전」</td></tr>
+    <tr><td>진행</td><td>운영중</td><td class="w">광고가 나가는 중</td><td>36</td><td class="w">기준 모양</td></tr>
+    <tr><td>진행</td><td>소재변경</td><td class="w">운영 중 소재 교체</td><td>2</td><td class="w">보기 칩 「소재변경」</td></tr>
+    <tr><td>진행</td><td>종료 (P5)</td><td class="w">광고가 끝남. 슬랙 채널이 닫힘</td><td>59</td><td class="w">흐린 글자 + 회색 바탕, [연장하기]는 7일 이내만</td></tr>
+    <tr class="grp"><td colspan="5">계약 관계 — 이름 옆 배지</td></tr>
+    <tr><td>관계</td><td>연장 N차</td><td class="w">같은 현장에 추가 결제. 줄은 그대로, 회차만 늘어남</td><td>26곳</td><td class="w">보라 배지</td></tr>
+    <tr><td>관계</td><td>공유 N</td><td class="w">다른 광고주와 광고를 나눠 씀. 12/18부터 비율 하나 대신 캠페인 · 웹사이트마다 「받는 사람」을 정함</td><td>10묶음 · 24곳</td><td class="w">현장 줄에 「공유 N」, 없으면 「각자 집행」. 비율은 쓰지 않음</td></tr>
+    <tr><td>관계</td><td>보조 현장</td><td class="w">같은 광고주가 예산을 나눠 계약하고 한자리를 같이 씀</td><td>0</td><td class="w">아직 없음</td></tr>
+    <tr><td>관계</td><td>자사</td><td class="w">분양비서 자체 광고. 합계 · 평균에서 뺌</td><td>b109</td><td class="w">「자사」 배지</td></tr>
+    <tr class="grp"><td colspan="5">등록 상태 — 정상 흐름에서 벗어난 것</td></tr>
+    <tr><td>등록</td><td>광고주 미정</td><td class="w">광고주를 나중에 정함. 12/18부터 캠페인 · 사이트를 먼저 붙여 문의를 모아 둘 수 있음. 추가 결제 · 일자 변경은 불가</td><td>5곳 (모두 준비중)</td><td class="w">「광고주 미정」 배지 + [광고주 정하기]</td></tr>
+    <tr><td>등록</td><td>무산</td><td class="w">광고를 켜지 않고 종료</td><td>b112 · b108</td><td class="w">아직 없음</td></tr>
+    <tr><td>등록</td><td>중복</td><td class="w">연장할 건을 새 현장으로 등록</td><td>b118/b144 · b95/b128</td><td class="w">아직 없음</td></tr>
+    <tr><td>등록</td><td>이름만 같음</td><td class="w">다른 광고주가 따로 돌림 (정상)</td><td>7쌍</td><td class="w">표시 없음</td></tr>
+  </table></div></div>
+  <p class="an-lead">목록에서 리드 · 광고비가 0이어도 무산이 아닌 경우가 많아요. b28 · b92 · b95 · b107 · b134는 실제로 운영했는데 옛 현장이라 캠페인이 이어지지 않아 0으로 보여요.</p>
+
+  <div class="sc"><h3><span class="id">C1</span>정상 — 등록 → 운영 → 연장 <span class="b">b163</span></h3><dl>
+    <dt>흐름</dt><dd><p class="steps">영업이 현장 등록 > 결제완료 · 준비중 > 마케터가 캠페인 연결 > 운영중 > 「N일 남음」 > [연장하기] > 2회차</p></dd>
+    <dt>목록에서</dt><dd>줄은 그대로, 「연장 2차」 배지. 예산 소진은 새 회차 기준으로 다시 셈</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">C2</span>공유 — 광고 하나, 광고주 둘 <span class="b">b148 · b163</span></h3><dl>
+    <dt>흐름</dt><dd><p class="steps">같은 아파트, 광고주 둘이 따로 계약 (현장 2개) > 같은 현장으로 묶임 > 마케터가 캠페인 · 웹사이트마다 받는 사람을 정함 > 한쪽 계약 종료 > 받는 사람에서 뺌 > !다른 쪽은 계속 운영</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>같은 이름이 종료로 보이면 아파트 전체가 끝난 줄 앎 (9/29)</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">현장 한 줄에 「광고주 2명 · 공유 2」, 펼치면 광고주마다 상태</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">C3</span>광고주 미정 — 계약이 가입보다 먼저 <span class="b">b168</span></h3><dl>
+    <dt>흐름</dt><dd><p class="steps">계약 > 「광고주 미정」으로 먼저 등록 > 준비중 > 캠페인 · 사이트 먼저 붙이기 > 「기다리는 문의」가 모임 > [광고주 정하기] > 확인하고 [넘기기]</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>미정인 동안 [추가 결제] · [일자 변경] 단추가 이유 없이 안 보임</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">「광고주 미정」 배지 · [광고주 정하기] · 빨강 「기다리는 문의 N」</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">C4</span>무산 — 광고 없이 종료 <span class="b">b108 → b167</span></h3><dl>
+    <dt>흐름</dt><dd><p class="steps">결제완료 > 계약 깨짐 > 광고 켜지 않고 종료 > 나중에 다시 계약 > 새 현장 b167</p></dd>
+    <dt>판단</dt><dd>한 번도 광고하지 않았으니 연장 대상이 아님. 새로 등록하는 게 정상</dd></dl></div>
+
+  <div class="sc"><h3><span class="id">C5</span>중복 — 연장을 새 현장으로 <span class="b">b118 / b144</span></h3><dl>
+    <dt>흐름</dt><dd><p class="steps">b118 1회차 종료 > !목록이 「운영중」으로 열려 b118이 안 보임 > !영업이 b144 새로 등록 (11/20) > b118에 2회차 추가 (11/25) > b144 종료 (12/7)</p></dd>
+    <dt>막히는 곳</dt><dd><ul><li>같은 계약이 두 줄, b144에 의미 없는 기록이 남음. b95 / b128도 같은 일</li></ul></dd>
+    <dt>시안 대응</dt><dd class="fix">기본 보기 「전체」로 종료 현장도 보임 · 끝난 지 7일 이내 종료 줄에 [연장하기]. 중복 표시는 정할 차례</dd></dl></div>
+</div>
+
+<!-- ───────────── 시안 방향 ───────────── -->
+<div class="an-sec" data-s="next">
+  <h2>시안에 가져갈 것</h2>
+  <p class="an-lead">분석에서 나온 규칙이에요. 현장 목록 시안에 이미 넣은 건 표시했어요.</p>
+  <div class="cols">
+    <div class="an-box"><h3>현장 목록</h3><ul class="li">
+      <li>맨 위 「확인 필요」: 종료일 지남 · 오늘 종료 · 예산 초과 · 캠페인 꺼짐 · 종료인데 켜짐 · 금액 확인 · 담당 없음. 누르면 그 줄만. 12/17 「주의」 거르기로 바꿈(값 옆 주의 아이콘 · 노랑) <span class="b green">반영</span></li>
+      <li>보기: 운영중 · 시작 전 · 종료 · 전체 + 「미등록」은 따로. 합계에서 미등록 · 자사 빼기 <span class="b green">반영</span></li>
+      <li>검색은 모든 상태에서 찾기 <span class="b green">반영</span></li>
+      <li>광고 기간 → 「6일 남음」 · 「오늘 종료」 · 「4일 지남」 배지(12/17부터 주의 노랑, 같은 줄) <span class="b green">반영</span></li>
+      <li>매체 = 계약 매체 ∪ 연결된 캠페인 ∪ 광고비 있는 매체. 구글이 보이게 <span class="b green">반영</span></li>
+      <li>예산은 「이 회차」 소진을 기본으로, 지난 회차 잔여는 따로 <span class="b green">반영</span></li>
+      <li>연장 2차 배지, 종료 줄 [연장하기] <span class="b green">반영</span></li>
+      <li>담당은 역할 순서(영업 → 마케팅)로, 없으면 「담당 없음」 배지. 12/17 DS: 아바타 24 + 첫 사람 + N, 없으면 [지정하기] <span class="b green">일부 반영</span></li>
+      <li>총관리자 카드의 「초과 · 모름」 숫자는 필터 단추로 <span class="b green">반영</span></li>
+    </ul></div>
+    <div class="an-box"><h3>현장 상세 머리</h3><ul class="li">
+      <li>숫자 카드 4개 고정: 리드 · CPL · 예산 소진 · 남은 기간. 모두 같은 기준(기본 「이 회차」), 꼬리표로 표시</li>
+      <li>「2회차」 제목 아래엔 2회차 값만. 결제 합은 회차 표로</li>
+      <li>경고는 머리 아래 한 줄: 「결과 — 원인 → 행동」</li>
+      <li>셋업 단계 띠 (광고주 · 캠페인 · 사이트 · 유효 DB · 예산) — 결제완료 · 준비중일 때만</li>
+      <li>보고서 · 리드 · 광고 성과로 갈 때 현장 키와 기간을 넘기기</li>
+      <li>미등록은 칩 「미등록」 하나, [현장으로 등록] 하나</li>
+    </ul></div>
+    <div class="an-box"><h3>탭</h3><ul class="li">
+      <li>개요: 계약 카드는 회차 표 중심. [추가 결제]를 「연장하기」로 이름 맞추기</li>
+      <li>분배는 연동·분배에만, 개요엔 요약 한 줄 + 이동</li>
+      <li>연동·분배: ⋯ 메뉴에서 「연결 끊기」를 따로 빼고, 메타 없을 때 유효 DB는 접기</li>
+      <li>광고 성과: 「D--4」 고치기, 기간은 이 회차 기준</li>
+      <li>리드: 상태 칩 필터, 「전체 보기」는 현장 필터 건 채로</li>
+      <li>정리본: 늘 비어 있으면 탭을 숨기거나 개요 안으로</li>
+      <li>CPL 설명 문장은 숫자 옆 ⓘ 하나로</li>
+    </ul></div>
+    <div class="an-box"><h3>낱말 제안</h3><div class="an-tw"><table class="t">
+      <tr><th>지금 섞인 말</th><th>하나로</th></tr>
+      <tr><td class="w">결제 합 · 결제금액 · 결제</td><td class="w">결제금액 (이 회차) / 누적 결제</td></tr>
+      <tr><td class="w">운영비 · 광고운영비 · 예산</td><td class="w">운영비</td></tr>
+      <tr><td class="w">잔여 · 남음 · 앞으로 쓸 광고비 · 남은 집행액</td><td class="w">남은 운영비 (직영은 남은 결제금액)</td></tr>
+      <tr><td class="w">추가 결제 · 회차 · 차</td><td class="w">연장 (N차)</td></tr>
+      <tr><td class="w">미등록 · 공유 캠페인 · (칩 없음)</td><td class="w">미등록</td></tr>
+      <tr><td class="w">담당 · 담당자 (리드 탭은 광고주)</td><td class="w">담당 = 직원만</td></tr>
+      <tr><td class="w">D-4 · 4일 경과 · 종료일 4일 경과 · D--4</td><td class="w">4일 지남</td></tr>
+    </table></div></div>
+  </div>
+
+  <h2>개발에 물어볼 것</h2>
+  <div class="an-box"><ul class="li">
+    <li>매체 열이 channels(메타 · 웹사이트)만 보는 이유. 구글 캠페인 연결(google-campaigns)과 by_channel을 같이 써도 되는지</li>
+    <li>CPL 기준을 하나로 정할 수 있는지 (광고 리드만 / 기간 / 회차)</li>
+    <li>회차별 값(rounds[])을 목록 API에도 줄 수 있는지 — 「이 회차 소진」 표시용</li>
+    <li>종료일이 지나면 상태를 자동으로 바꾸거나 최소한 플래그를 줄 수 있는지</li>
+    <li>미등록 묶음 98개의 처리 정책 (등록 · 합치기 · 숨기기)</li>
+    <li>리드 탭 60과 API totalCount 62의 차이</li>
+    <li>추가 결제 때 계약 값을 덮어쓰는 구조 → 회차 이력으로 남길 수 있는지</li>
+    <li>총관리자 카드(남은 집행액)를 중간관리자에게도 보여 줄지</li>
+  </ul></div>
+</div>
+</section>
+
+<div class="lb" id="lb"><img alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var ITEMS = {
+ ux: [
+  {id:'u1', pr:["현장 목록 보기 칩 맨 앞에 [확인 필요 N]을 두고, 이 보기를 기본으로", "줄 색은 칠하지 않고, 광고 기간 칸을 경고 한 줄로 바꾸기 (예: 「종료 4일 지남 → 종료 처리」)", "현장 상세 머리 아래 경고 자리에 「결과 — 원인 → 행동」 한 줄 (예: 「잔여 33만 — 종료일 지남 → 환불·이월 정하기」)"], x:'할 일을 골라 주지 않는다', d:'목록이 모든 현장을 같은 무게로 나열해서, 지금 손봐야 할 현장을 사람이 훑어서 찾아야 해요.',
+   ev:['현장 목록: 운영중 42곳이 같은 모양의 줄','종료일이 지난 현장(b118 「4일 경과」)이 다른 줄과 똑같이 보임','빈 칸이 남은 현장(운영비 · 일 예산 「—」)이 목록에서 드러나지 않음','중요한 경고(「잔여 33만 — 환불·이월 확인」)가 상세의 한 탭 안에 숨어 있음'],
+   dir:'→ 목록 맨 위에 「확인할 현장」을 먼저 보여 주기'},
+  {id:'u2', pr:["현장 상세 머리에 단계 띠: 결제완료 → 준비중 → 운영중 → 종료, 지금 단계와 담당 표시", "단계 띠 옆에 「다음: 마케터 · 운영비와 일 예산 채우기」 한 줄과 그 일을 바로 하는 단추 하나", "작업 오른쪽 판 맨 위를 「내 차례」(내 담당 + 내가 닫아야 할 완료 대기)로, 범례는 필터 칩으로 합치기", "현장 등록 뒤 결과 화면: 생긴 것(현장 · 채널 · 작업 N개 · 광고주 화면)과 넘겨받는 사람을 체크 목록으로"], x:'내 차례와 다음 사람이 안 보인다', d:'한 현장을 영업 → 마케터 → 제작이 이어서 굴리는데, 화면에는 누가 무엇을 할 차례인지 표시가 없어요.',
+   ev:['작업: 「내 작업」을 켰는데 달력은 붐비고 오른쪽 「내 할 일 0」','작업 범례(내 작업 · 가져갈 작업 · 지연 · 막대 뜻)가 작고 옅음','현장 상세 「담당」 카드에 마케팅 · 디자인 · 영상 「미지정」만 있고 다음 단계가 없음','현장 등록 뒤 무엇이 생기고 누구에게 넘어가는지 글로만 설명'],
+   dir:'→ 화면마다 「지금 단계 · 내 차례 · 다음 사람」을 보여 주기'},
+  {id:'u3', pr:["현장 상세 머리 숫자 카드는 네 개로 고정: 리드(기간) · CPL · 예산 소진 · 남은 기간. 나머지 숫자는 각 탭에서만", "「누적」과 「기간」은 꼬리표 한 가지 규칙으로, 같은 값은 어디서나 같은 이름", "분배는 연동·분배 탭에서만 고치고, 개요에는 「단독 100%」 한 줄 요약과 이동 링크만", "운영 상태를 바꾸는 곳은 상세 머리 상태 칩과 목록 두 곳으로 줄이기"], x:'같은 정보가 여러 곳에, 다른 이름으로', d:'한 화면 안에서도 같은 값이 여러 번 나오고 이름이 조금씩 달라서 무엇을 봐야 할지 모르겠어요.',
+   ev:['현장 상세: 리드가 「이번 달 60」 · 「누적 226」 · 「누적 리드 225」 · 「누적 웹폼 리드 1」','현장 상세: 금액이 머리 카드 「결제 합 · 운영비」와 계약 카드 「결제금액 · 광고운영비」에 따로','「분배」 카드가 개요와 연동·분배 탭에 같은 단추로 둘','운영 상태를 바꾸는 곳이 네 군데'],
+   dir:'→ 정보마다 보는 곳 하나 · 이름 하나'},
+  {id:'u4', pr:["연동·분배를 단계 목록으로: ① 광고 캠페인 ② 웹사이트 ③ 분배 ④ 유효 DB, 단계마다 완료 · 빠짐 표시", "완료된 단계는 접고, 빠진 단계만 펼쳐서 할 일을 보여 주기", "설명 문장 대신 결과를 보여 주기 (예: 「리드 225 들어옴」, 「광고비만 가져옴」 칩)", "「연결 끊기」는 ⋯ 메뉴에서 빼서 따로 두고, 되돌릴 수 없는 동작만 확인 창으로", "CPL 정의 같은 설명은 숫자 옆 (i) 하나로 접고, 등록 화면 주황 문단은 등록 뒤 결과 화면으로 옮기기"], x:'구조 대신 설명 글로 버틴다', d:'순서와 결과가 화면 구조로 안 보이니 문장으로 설명하고 있어요. 대표 원칙 「설명 글 두지 않기」와도 맞지 않아요.',
+   ev:['연동·분배: 메타 → 웹사이트 → 구글 → 유효 DB 순서와 완료 여부가 안 보이고 설명 문장 2개','현장 상세: CPL 설명 문장이 탭 8개 모두에','현장 등록: 오른쪽 주황 문단 5줄','「미정: 부재중」처럼 뜻을 알기 어려운 표시 · 캠페인 ⋯ 안에 「빼기」와 「연결 끊기」가 같이 숨음'],
+   dir:'→ 글이 필요 없게 단계 · 상태 · 결과를 구조로'},
+  {id:'u5', pr:["본문은 모든 화면에서 왼쪽 정렬과 같은 최대 폭으로", "표 열마다 우선순위를 정해, 좁아지면 담당 열은 아바타만 남기고 더 좁으면 숨기기", "폰 필터 칩 줄은 가로 스크롤과 끝 페이드로, 누름 자리 44를 전 화면에서 점검"], x:'화면마다 틀이 조금씩 다르다', d:'같은 어드민인데 정렬과 폭, 누름 자리가 화면마다 달라요.',
+   ev:['현장 등록만 본문이 가운데 쪽으로 들어가 있음','PC 1440폭 현장 목록 오른쪽 「담당」 열이 잘림','폰: 필터 칩 줄이 잘리고, 44보다 작은 누름 자리가 화면마다 6~17개'],
+   dir:'→ 레이아웃 규칙 한 벌'}
+ ]
+};
+const SHOTS = {
+ PC:[['sites','현장 목록'],['site-detail_개요','현장 상세 · 개요'],['site-detail_연동-분배','현장 상세 · 연동·분배'],['site-detail_광고 성과','현장 상세 · 광고 성과'],['site-detail_리드','현장 상세 · 리드'],['site-detail_소재','현장 상세 · 소재'],['site-detail_웹사이트','현장 상세 · 웹사이트'],['site-detail_히스토리','현장 상세 · 히스토리'],['site-detail_정리본','현장 상세 · 정리본'],['site-register','현장 등록'],['jobs','작업'],['creatives','소재'],['leads','리드'],['ads','광고 성과'],['advertisers','광고주'],['mgm','MGM 자동 등록'],['docs','문서'],['websites','웹사이트'],['content','컨텐츠'],['leave','연차'],['settings','설정'],['records','시스템 기록']],
+ '폰':[['sites','현장 목록'],['site-register','현장 등록'],['jobs','작업'],['leads','리드'],['ads','광고 성과'],['advertisers','광고주'],['docs','문서']]
+};
+const KEY='bybiseo-admin-board-v2', ST=['열림','진행 중','완료'];
+let data={}; try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const $=s=>document.querySelector(s);
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function cards(list){
+  return list.map((it,i)=>{const d=data[it.id]||{},s=d.s||'열림';
+    return `<div class="card ${s==='완료'?'done':''}" data-id="${it.id}">
+      <h3><span class="no">${i+1}</span>${it.x}${it.tag?`<span class="tag">${it.tag}</span>`:''}</h3>
+      ${it.d?`<p class="d">${it.d}</p>`:''}
+      ${it.ev?`<ul class="ev">${it.ev.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}
+      ${it.dir?`<div class="dir">${it.dir}</div>`:''}
+      ${it.pr?`<div class="pr"><b>제안</b><ol>${it.pr.map(e=>`<li>${e}</li>`).join('')}</ol></div>`:''}
+      <div class="foot"><div class="seg">${ST.map(x=>`<button data-s="${x}" class="${x===s?'on':''}">${x}</button>`).join('')}</div>
+      <textarea rows="1" placeholder="메모">${esc(d.m)}</textarea></div></div>`}).join('');
+}
+$('#ux').innerHTML=cards(ITEMS.ux);
+function shots(v){$('#shots').innerHTML=SHOTS[v].map(([f,l])=>{const src=`01_리서치/화면 캡처/${v}/${f}.png`;return `<div class="shot" data-src="${encodeURI(src)}"><img loading="lazy" src="${encodeURI(src)}" alt=""><span>${l}</span></div>`}).join('')}
+shots('PC');
+
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;
+  document.querySelectorAll('#tabs button[data-p]').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
+  history.replaceState(null,'','#'+b.dataset.p);scrollTo(0,0)});
+const h=location.hash.slice(1); if(h) document.querySelector(`#tabs button[data-p="${h}"]`)?.click();
+$('#shotSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#shotSeg button').forEach(x=>x.classList.toggle('on',x===b));shots(b.dataset.v)};
+$('#shots').onclick=e=>{const s=e.target.closest('.shot');if(!s)return;$('#lb img').src=s.dataset.src;$('#lb').classList.add('on')};
+$('#lb').onclick=()=>$('#lb').classList.remove('on');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;
+  const c=b.closest('.card'),id=c.dataset.id;data[id]={...data[id],s:b.dataset.s};save();
+  c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));c.classList.toggle('done',b.dataset.s==='완료')});
+document.addEventListener('input',e=>{if(e.target.tagName!=='TEXTAREA')return;const id=e.target.closest('.card').dataset.id;data[id]={...data[id],m:e.target.value};save()});
+
+$('#bCopy').onclick=async()=>{
+  const name={ux:'UI/UX 문제점'},out=['# 분양비서 어드민 보드 기록',''];
+  for(const k in name){out.push('## '+name[k]);ITEMS[k].forEach((it,i)=>{const d=data[it.id]||{};out.push(`${i+1}. [${d.s||'열림'}] ${it.x}`);if(d.m)out.push('   - 메모: '+d.m.replace(/\n/g,' / '))});out.push('')}
+  const t=out.join('\n');try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  const el=$('#toast');el.textContent='복사했어요. 대화창에 붙여 넣어 주세요';el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)};
+</script>
+
+
+
+<script>
+(()=>{
+const IMG='01_리서치/화면 캡처/PC/';
+const D={
+ A:{t:'현장 상세 · 개요',img:'site-detail_개요.png',W:1425,H:1100,nav:'A',
+  pins:[[1225,233],[1255,535],[560,268],[895,260],[304,703]],
+  ch:[['종료일이 지났는데 「운영중」, 경고는 탭 안에만','맨 위 「이 현장에서 할 일」 첫 줄로 + [종료 처리]'],
+      ['담당 「미지정」, 다음에 누가 무엇을 할지 없음','빈칸 · 미지정을 할 일로, 맡을 사람과 단추를 함께'],
+      ['CPL 설명 문장이 카드 안에 (탭 8개 모두)','(i) 하나로 접음'],
+      ['돈 숫자 4개(결제 합 · 운영비 · 집행 · 남은)가 머리에','머리는 예산 소진 하나, 돈은 계약 카드의 회차 탭으로. 빈칸은 「비어 있음」'],
+      ['「분배」 카드가 개요와 연동·분배에 두 번','개요엔 한 줄 요약 + 이동']]},
+ B:{t:'현장 상세 · 연동·분배',img:'site-detail_연동-분배.png',W:1425,H:1230,nav:'A',
+  pins:[[300,466],[425,952],[525,1154],[1051,666]],
+  ch:[['카드 다섯 장이 나열만 되고 관계가 안 보임','「들어오는 곳 → 현장 → 받는 광고주 → 메타 보고」 흐름 한 장'],
+      ['「광고비·노출·클릭을 가져옵니다. 리드는 들어오지 않습니다.」','가져오는 것을 칩으로: 광고비 · 리드 225 · 광고비만'],
+      ['「미정: 부재중」 — 뜻을 알기 어려움','「부재중은 보고할까요?」 [보고 | 안 함]'],
+      ['⋯ 안에 되돌릴 수 없는 「연결 끊기」가 숨음','맨 아래 위험 영역에 결과와 함께 따로']]},
+ C:{t:'현장 목록',img:'sites.png',W:1425,H:2969,nav:'A',crop:1100,
+  pins:[[644,120],[857,265],[1380,209]],
+  ch:[['42곳이 같은 무게, 손볼 현장을 훑어서 찾음','표 위 「확인 필요 6곳」과 이유별 칩'],
+      ['「4일 경과」 현장이 다른 줄과 똑같음','「할 일 · 광고 기간」 열: 할 일이 있으면 할 일 + 단추, 없으면 기간'],
+      ['1440폭에서 「담당」 열이 잘림','담당은 이름 2명까지, 나머지는 +숫자']]},
+ D:{t:'작업',img:'jobs.png',W:1425,H:969,nav:'D',
+  pins:[[930,113],[1140,224],[1270,520]],
+  ch:[['범례(내 작업 · 가져갈 작업 · 지연 · 막대 뜻)가 작고 옅음','범례 대신 필터 칩: 지연 3 · 가져갈 작업 20'],
+      ['「내 작업」인데 「내 할 일 0」','오른쪽 맨 위 「내 차례」: 작업 + 현장 할 일을 한 목록으로'],
+      ['지연이 쌓여도 눈에 안 띔','내 차례 안에서 빨간 「2일 지연」']]}
+};
+let scr='C', mode='new';
+const $=s=>document.querySelector(s);
+function shell(k){
+  const sh=document.getElementById('tpl-shell').content.cloneNode(true);
+  sh.querySelector(`.ad-sb a[data-k="${D[k].nav}"]`)?.classList.add('on');
+  sh.querySelector('.ad-main').appendChild(document.getElementById('tpl-'+k).content.cloneNode(true));
+  const g=sh.querySelector('#calG'); if(g) g.innerHTML=cal();
+  sh.querySelectorAll('[data-n]').forEach(el=>{const p=document.createElement('i');p.className='pin new';p.textContent=el.dataset.n;el.prepend(p)});
+  return sh;
+}
+function cal(){
+  const ev={7:[['광주 제일풍경채','late'],['광주 챔피언스시티','late']],9:[['엘리프 한신더휴','']],10:[['경기광주 제일풍경채','']],11:[['산곡역 자이힐스','']],14:[['더라움 팬트하우스','']],15:[['엘리프 한신더휴 · 영상','me'],['송파 더 그리드 · 이미지','late']],17:[['덕소역 더블뷰','']],18:[['대상 웰리움','']]};
+  let h='';for(let i=0;i<35;i++){const d=i-1;const out=d<1||d>31;const n=out?(d<1?30+d:d-31):d;
+    h+=`<div class="${out?'out':''}${d===15?' today':''}"><span class="d">${n}</span>${(!out&&ev[d]||[]).map(([t,c])=>`<span class="ev ${c}">${t}</span>`).join('')}</div>`}
+  return h;
+}
+function asis(k){
+  const d=D[k], f=document.createElement('div'); f.className='cx-win';
+  const h=d.crop?Math.round(d.crop):Math.round(d.H*1440/d.W);
+  f.style.height=h+'px';
+  f.innerHTML=`<img src="${encodeURI(IMG+d.img)}" alt="">`+d.pins.map(([x,y],i)=>`<i class="pin" style="left:${x/d.W*100}%;top:${y*1440/d.W}px">${i+1}</i>`).join('');
+  return f;
+}
+function frame(kind){
+  const fr=document.createElement('div'); fr.className='cx-fr';
+  fr.innerHTML=`<div class="cx-lab ${kind}">${kind==='new'?'시안':'현행 · 12/15 운영 화면'}</div>`;
+  if(kind==='new'){const w=document.createElement('div');w.className='cx-win';w.appendChild(shell(scr));fr.appendChild(w)} else fr.appendChild(asis(scr));
+  return fr;
+}
+function render(){
+  const st=$('#cxStage'); st.innerHTML=''; st.classList.toggle('cx-both',mode==='both');
+  if(mode!=='new') st.appendChild(frame('asis'));
+  if(mode!=='asis') st.appendChild(frame('new'));
+  if(mode==='both'){const avail=st.parentElement.clientWidth-360-16; st.style.setProperty('--z',Math.min(1,(avail/2)/1440).toFixed(3))}
+  const d=D[scr];
+  $('#cxSide').innerHTML=`<h3>${d.t}</h3><p>무엇이 바뀌었나 · 누르면 그 자리로</p>`+d.ch.map(([b,a],i)=>`<div class="cx-ch" data-i="${i+1}"><i class="pin ${mode==='asis'?'':'new'}">${i+1}</i><div><div class="cx-b">${b}</div><div class="cx-a">${a}</div></div></div>`).join('');
+  document.querySelectorAll('#cxScr button').forEach(b=>b.classList.toggle('on',b.dataset.s===scr));
+  document.getElementById('cxOpen').hidden=scr!=='C';
+  document.querySelectorAll('#cxMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+}
+$('#cxScr').onclick=e=>{const b=e.target.closest('button');if(b){scr=b.dataset.s;render()}};
+$('#cxMode').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;render()}};
+$('#cxSide').onclick=e=>{const c=e.target.closest('.cx-ch');if(!c)return;
+  const pins=[...$('#cxStage').querySelectorAll('.pin')].filter(p=>p.textContent===c.dataset.i);
+  pins.forEach(p=>{const t=p.parentElement.classList.contains('cx-win')?p:p.parentElement;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')});
+  pins[0]?.scrollIntoView({behavior:'smooth',block:'center',inline:'center'})};
+document.addEventListener('keydown',e=>{
+  if(!$('#p-cmp').classList.contains('on')||e.target.closest('textarea,input'))return;
+  if(e.code==='Space'){e.preventDefault();mode=mode==='asis'?'new':'asis';render()}
+});
+window.addEventListener('resize',()=>{if(mode==='both')render()});
+render();
+})();
+</script>
+<script>
+(()=>{const P=document.getElementById('p-ana');if(!P)return;
+  P.querySelectorAll('.steps').forEach(el=>{const parts=el.textContent.split(' > ').map(t=>t.trim()).filter(Boolean);
+    el.innerHTML=parts.map(t=>{const x=t.startsWith('!');t=x?t.slice(1):t;return `<span${x?' class="x"':''}>${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span>`}).join('<em>→</em>')});
+  const K='bybiseo-ana-sec',nav=document.getElementById('anNav');
+  const go=s=>{nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+    P.querySelectorAll('.an-sec').forEach(x=>x.classList.toggle('on',x.dataset.s===s));try{localStorage.setItem(K,s)}catch(_){}};
+  nav.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;go(b.dataset.s);P.scrollIntoView({block:'start'});scrollTo(0,0)});
+  let s0;try{s0=localStorage.getItem(K)}catch(_){} if(s0&&nav.querySelector(`[data-s="${s0}"]`))go(s0);
+})();
+</script>
+</body>
+</html>
